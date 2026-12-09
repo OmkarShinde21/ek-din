@@ -73,11 +73,15 @@ pipeline/                  Claude research → write → fact-check pipeline
 docs/SCHEMA.md             the career file format
 ```
 
-Nothing is sent anywhere. Progress (the passport, checklists, language) stays in the browser's local storage.
+No sign-up, no analytics, no tracking. Progress (the passport, checklists, language) stays in the browser's local storage and is never uploaded. The only outside request is for two Google Fonts (Baloo 2 and Mukta); if it is blocked or the phone is offline, the app falls back to system fonts.
 
 ## For teachers
 
 Project a day on the classroom board and let the class vote A, B or C at each decision. The **Passport** page compares every career a student has lived: stream, exam, years, starting pay and how they felt about it.
+
+## License
+
+Code: [MIT](LICENSE). Career content in `data/careers/` and the app icons: [CC BY 4.0](LICENSE-CONTENT.md). You may reuse both if you credit Ek Din.
 
 ---
 

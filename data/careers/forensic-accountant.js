@@ -1,4 +1,4 @@
-/* Forensic Accountant. Researched and fact-checked 2026-12-09. Kisan Seeds Ltd and every person here are fictional. */
+/* Forensic Accountant. Researched and fact-checked 2026-12-09. Kisan Seeds Ltd, its vendors and every person here are fictional. */
 EkDin.add({
   id: 'forensic-accountant',
   theme: '#b0472a',

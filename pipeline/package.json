@@ -2,6 +2,7 @@
   "name": "ek-din-pipeline",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Claude researches a career, writes a bilingual branching day, and fact-checks it for Ek Din.",
   "type": "module",
   "scripts": {
