@@ -1,11 +1,12 @@
 /* Ek Din service worker: the whole app works offline after the first visit.
    App files: cache first, refreshed in the background. Google Fonts: cached on first use. */
-const VERSION = 'ekdin-v1';
+const VERSION = 'ekdin-v2';
 const APP = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/core.js', 'js/i18n.js', 'js/art.js', 'js/widgets.js', 'js/app.js',
   'data/careers/wildlife-vet.js', 'data/careers/marine-biologist.js', 'data/careers/sound-engineer.js',
-  'data/careers/forensic-accountant.js', 'data/careers/drone-pilot.js',
+  'data/careers/forensic-accountant.js', 'data/careers/drone-pilot.js', 'data/careers/actuary.js',
+  'data/careers/air-traffic-controller.js', 'data/careers/chip-designer.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 

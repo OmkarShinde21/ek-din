@@ -8,8 +8,8 @@ const CHECK = { type: 'string', enum: ['ok', 'varies', 'unsure'] };
 const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 const arr = (items) => ({ type: 'array', items });
 
-export const STAT_ICONS = ['paw', 'people', 'shield', 'chart', 'wave', 'headphones', 'clock', 'search', 'scale', 'target', 'doc', 'heart', 'star', 'bolt', 'leaf', 'music', 'map', 'sun', 'book', 'rupee'];
-export const SCENES = ['vet', 'reef', 'studio', 'ledger', 'fields'];
+export const STAT_ICONS = ['paw', 'people', 'shield', 'chart', 'wave', 'headphones', 'clock', 'search', 'scale', 'target', 'doc', 'heart', 'star', 'bolt', 'leaf', 'music', 'map', 'sun', 'book', 'rupee', 'umbrella', 'radar', 'plane', 'chip'];
+export const SCENES = ['vet', 'reef', 'studio', 'ledger', 'fields', 'chart', 'tower', 'chip'];
 export const STREAMS = ['pcb', 'pcm', 'commerce', 'arts'];
 
 const FX = arr(obj({ stat: STR, delta: { type: 'integer' } }));

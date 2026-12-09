@@ -7,7 +7,7 @@ Adds a new career to Ek Din with Claude (`claude-opus-5-5`), in four steps:
 3. **Validate.** [`../tools/validate.mjs`](../tools/validate.mjs) walks every path. Any problems go back to Claude for one repair round.
 4. **Fact-check.** A separate pass (different instructions, fresh web searches) rechecks every claim and sets its label. The verdicts, with reasons and suggested fixes, go to `out/<id>.factcheck.md` for a human editor.
 
-Generated careers use the general-purpose `quiz` skill task. The five built-in careers use hand-built tasks (dose, hum, ledger, preflight, reef), which can be added later for a new career.
+Generated careers use the general-purpose `quiz` skill task. The eight built-in careers use hand-built tasks (dose, hum, ledger, preflight, reef, premium, radar, logic), which can be added later for a new career.
 
 ## Run
 

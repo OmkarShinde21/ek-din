@@ -10,7 +10,7 @@ Every piece of visible text is bilingual: `{ en: '…', hi: '…' }`.
 |---|---|---|
 | `id` | string | URL id, e.g. `wildlife-vet` (`#play-wildlife-vet`) |
 | `theme` | `#rrggbb` | the career's colour; light and dark tints are derived from it |
-| `scene` | `vet` · `reef` · `studio` · `ledger` · `fields` | SVG landscape drawn under the moving sky |
+| `scene` | `vet` · `reef` · `studio` · `ledger` · `fields` · `chart` · `tower` · `chip` | SVG landscape drawn under the moving sky |
 | `cardHour` | number | time of day shown on the home card (e.g. `6.5`) |
 | `title`, `hook`, `persona` | text | name, one-line teaser, "You are …" intro |
 | `streams` | array of `pcb` `pcm` `commerce` `arts` | which Class 11 streams can lead here (home filter) |
@@ -29,7 +29,10 @@ All nodes have `type`, `time` (`"HH:MM"`, drives the sky), `place`, `text` and `
 - **choice**: `choices` is exactly 3 options, each:
   `{ label, fx: {stat: ±n}, set?: 'flag', next?, out, real, check, pro? }`.
   `out` says what happens next and `real` says what happens in real life. `check` is `ok`, `varies` or `unsure`. Exactly one option has `pro: true`.
-- **task**: `{ widget, data, fx: {win, lose}, real, check }`. A score of 0.6 or more counts as a win; a skipped task has no effect. Widgets: `dose`, `hum`, `ledger`, `preflight`, `reef`, `quiz` (see `js/widgets.js` for each `data` shape).
+- **task**: `{ widget, data, fx: {win, lose}, real, check }`. A score of 0.6 or more counts as a win; a skipped task has no effect. Widgets: `dose`, `hum`, `ledger`, `preflight`, `reef`, `premium`, `radar`, `logic`, `quiz` (see `js/widgets.js` for each `data` shape). The three newest take:
+  - `premium`: `{ from, rain: [mm per year], trigger, payout, min, max, step, start }`. The player marks the years below `trigger`, then sets a yearly price per hectare. Fair is 1.1 to 1.5 times the expected payout.
+  - `radar`: `{ q, planes: [{ cs, fl, from: [x, y], to: [x, y] }], options: [{ label, why, right?, act: { p, fl } | { p, spd } }] }`. The screen is 360×360 at 4 px per nautical mile. An option is checked by simulating every plane's track against 5 NM / 1,000 ft separation.
+  - `logic`: `{ spec, inputs: [{ label } × 3], out, fix }`. The circuit itself is fixed in the widget: the chip computes `(!a && b) || c` while the spec asks for `!a && (b || c)`.
 
 `next` is a node id, `'end'`, or a list `[{ if: 'flag' | '!flag' | {stat, lte?, gte?}, go }, …, { go }]`, where the last entry is the default. A choice option's own `next` overrides the node's.
 

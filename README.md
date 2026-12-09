@@ -2,7 +2,7 @@
 
 **Career guidance you live through, instead of reading about.**
 
-Students in small towns often choose a career from the five jobs they have heard of. Ek Din lets them live one working day as a **wildlife vet, marine biologist, sound engineer, forensic accountant or drone pilot**. They make real decisions, face real problems and see real pay. Then they get the exact path from Class 10 to that job.
+Students in small towns often choose a career from the five jobs they have heard of. Ek Din lets them live one working day as a **wildlife vet, marine biologist, sound engineer, forensic accountant or drone pilot**, or in one of three well-paid jobs most students have never heard of: **actuary, air traffic controller or chip design engineer**. They make real decisions, face real problems and see real pay. Then they get the exact path from Class 10 to that job.
 
 - **2 minutes a day:** 3 decisions and one hands-on skill task. Every choice changes what happens next.
 - **Grounded in the real job:** after every choice, an "In real life" note says what professionals actually do and why.
@@ -62,7 +62,9 @@ css/app.css                all styles (light and dark, phone first, reduced moti
 js/core.js                 career registry: EkDin.add({...})
 js/i18n.js                 every interface string in English and Hindi
 js/art.js                  hand-made SVG scenes, the moving sky, icons, seals
-js/widgets.js              the skill tasks: dose, hum (Web Audio), ledger, preflight, reef, quiz
+js/widgets.js              the skill tasks: dose, hum (Web Audio), ledger, preflight, reef,
+                           premium (price crop insurance), radar (separate aircraft),
+                           logic (find a chip bug), quiz
 js/app.js                  routing, story player, report, passport, sharing, read-aloud
 data/careers/*.js          one file per career: story, endings, report, sources
 sw.js, manifest.webmanifest  offline support and install-as-app

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Ek Din</title>
-<meta name="claude:search" content="Ek Din is a bilingual English and Hindi career simulator: you live one working day as a wildlife vet, marine biologist, sound engineer, forensic accountant or drone pilot. You make three real decisions, try one hands-on skill, then see the pay and the path from Class 10. It looks like an illustrated day under a moving sky, ending in a stamped career passport. A choose-your-own-adventure career guidance game.">
+<meta name="claude:search" content="Ek Din is a bilingual English and Hindi career simulator: you live one working day in one of eight careers, from wildlife vet and drone pilot to actuary, air traffic controller and chip designer. You make three real decisions, try one hands-on skill, then see the pay and the path from Class 10. It looks like an illustrated day under a moving sky, ending in a stamped career passport. A choose-your-own-adventure career guidance game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Live one day as a wildlife vet, marine biologist, sound engineer, forensic accountant or drone pilot. Make real decisions, see real pay and the path from Class 10. In English and Hindi.">
+<meta name="description" content="Live one day as a wildlife vet, marine biologist, sound engineer, forensic accountant, drone pilot, actuary, air traffic controller or chip designer. Make real decisions, see real pay and the path from Class 10. In English and Hindi.">
 <meta name="theme-color" content="#ffc233">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Ek Din · एक दिन">
@@ -119,10 +119,10 @@ button { font: inherit; color: inherit; }
 .ccard.dim { opacity: .5; }
 /* five days: two wide cards on top, three below, with no empty slot */
 @media (min-width: 960px) {
-  .grid.n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .grid.n5 > .ccard { grid-column: span 2; }
-  .grid.n5 > .ccard:nth-child(-n+2) { grid-column: span 3; }
-  .grid.n5 > .ccard:nth-child(-n+2) .ccard-art { height: 200px; }
+  .grid.n5, .grid.n8 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid.n5 > .ccard, .grid.n8 > .ccard { grid-column: span 2; }
+  .grid.n5 > .ccard:nth-child(-n+2), .grid.n8 > .ccard:nth-child(-n+2) { grid-column: span 3; }
+  .grid.n5 > .ccard:nth-child(-n+2) .ccard-art, .grid.n8 > .ccard:nth-child(-n+2) .ccard-art { height: 200px; }
 }
 .ccard-art { height: 150px; position: relative; }
 .ccard-art .scn { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -523,6 +523,118 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .card-prev img { display: block; width: min(100%, 360px); height: auto; border-radius: 16px; box-shadow: var(--shadow); }
 .card-prev figcaption { margin-top: 8px; font-size: 15px; color: var(--mute); }
 
+/* ---------- actuary task: price rain insurance ---------- */
+.wg-prem .led-bar { position: static; }
+.prem-chart { background: var(--soft2); border: 1px solid var(--line); border-radius: 14px; padding: 8px 6px 2px; }
+.prem-svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.prem-svg .pt { font: 600 10.5px var(--B); fill: var(--mute); }
+.prem-svg .pg { stroke: var(--line); stroke-width: 1; }
+.prem-svg .trig { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 6 4; }
+.prem-svg .trigt { font: 700 11px var(--B); fill: var(--bad); }
+.prem-svg .trig, .prem-svg .trigt, .prem-svg .pg, .prem-svg .pt, .rb .bv { pointer-events: none; }
+.rb { cursor: pointer; outline: none; }
+.rb .bar { fill: #4f9fe0; transition: fill .2s; }
+.rb .bv { font: 700 9.5px var(--B); fill: var(--ink); opacity: 0; }
+.rb:hover .bar, .rb:focus-visible .bar { fill: #2f83c8; }
+.rb:focus-visible .bar { stroke: var(--ink); stroke-width: 2; }
+.rb.on .bar { fill: #f08c00; }
+.rb.on .bv, .rb.dry .bv, .rb.wrong .bv { opacity: 1; }
+.rb.wrong .bar { fill: #9aa1ad; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 3 2; }
+.locked .rb { cursor: default; }
+.locked .rb .bar { fill: #9cc7ea; }
+.locked .rb.dry .bar { fill: #f08c00; }
+.prem-count { font-weight: 700; }
+.prem-ctl { margin-top: 14px; }
+.prem-ctl label { font-weight: 700; font-size: 15.5px; }
+.prem-ctl output { font: 800 22px/1 var(--D); font-variant-numeric: tabular-nums; margin-left: 4px; color: var(--thi); }
+.prem-ctl input { width: 100%; }
+.prem-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.prem-stats div { background: var(--soft2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.prem-stats small { display: block; font-size: 12.5px; line-height: 1.25; color: var(--mute); font-weight: 600; }
+.prem-stats b { display: block; font: 800 18px/1.2 var(--D); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.prem-stats .pos b { color: var(--good); }
+.prem-stats .neg b { color: var(--bad); }
+.prem-fl { font-size: 14px; font-weight: 700; color: var(--mute); margin-top: 10px; }
+.prem-fund { display: block; width: 100%; height: auto; }
+.prem-fund .zero { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 3 3; }
+.prem-fund .pt { font: 600 10.5px var(--B); fill: var(--mute); }
+.prem-fund .fl { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.prem-fund .fpos { fill: var(--good); opacity: .16; }
+.prem-fund .fneg { fill: var(--bad); opacity: .16; }
+.prem-fund .dpos { fill: var(--good); }
+.prem-fund .dneg { fill: var(--bad); }
+
+/* ---------- air traffic controller task: radar ---------- */
+.radar-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 4px; }
+.radar-svg .rr { fill: none; stroke: #17503a; stroke-width: 1.2; }
+.radar-svg .rt { stroke: #1f6b4a; stroke-width: 1.2; }
+.radar-svg .rl { font: 600 10px ui-monospace, Menlo, Consolas, monospace; fill: #3fae78; }
+.radar-svg .rtrk { stroke: #4fd99a; stroke-width: 1.2; stroke-dasharray: 2 5; opacity: .55; }
+.radar-svg .rsym { fill: none; stroke: #c6ffe0; stroke-width: 1.8; }
+.radar-svg .rlead { stroke: #8af5bd; stroke-width: 1; }
+.radar-svg .rcs, .radar-svg .rfl { font: 700 11.5px ui-monospace, Menlo, Consolas, monospace; fill: #b9ffd8; }
+.radar-svg .rfl { fill: #8af5bd; }
+.radar-svg .ralert circle { fill: rgba(255, 176, 32, .12); stroke: #ffb020; stroke-width: 2; animation: ralert 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.radar-svg .ralert text { font: 800 11px ui-monospace, Menlo, Consolas, monospace; fill: #ffb020; letter-spacing: .06em; }
+:lang(hi) .radar-svg .ralert text, :lang(hi) .lg-spec b { letter-spacing: 0; }
+.radar-svg .rbad { fill: rgba(255, 77, 77, .18); stroke: #ff4d4d; stroke-width: 2; }
+.radar-svg .rok { fill: none; stroke: #3ddc84; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.radar-svg .sweep { transform-box: view-box; transform-origin: 180px 180px; animation: sweep 4s linear infinite; }
+@keyframes sweep { to { transform: rotate(-360deg); } }
+@keyframes ralert { 50% { transform: scale(1.15); opacity: .55; } }
+.wg-radar .wq { margin-top: 10px; }
+
+/* ---------- chip design task: logic bug hunt ---------- */
+.lg-spec { display: flex; gap: 10px; align-items: flex-start; background: var(--soft); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.lg-spec .ic { flex: none; margin-top: 3px; color: var(--thi); }
+.lg-spec b { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.lg-spec p { font-weight: 700; font-size: 16px; line-height: 1.4; }
+.lg-svg { display: block; width: 100%; height: auto; }
+.lg-bg { fill: #141a22; }
+.lw { fill: none; stroke: #4a5361; stroke-width: 3.5; stroke-linejoin: round; transition: stroke .2s; }
+.lw.on { stroke: #ffc233; }
+.lgate { fill: #222a35; stroke: #cfd8e3; stroke-width: 2; }
+.lgn { font: 800 9.5px ui-monospace, Menlo, Consolas, monospace; fill: #cfd8e3; }
+.lgt { font: 700 10.5px var(--B); fill: #dfe6ee; }
+.lsw { cursor: pointer; outline: none; }
+.lsw-b { fill: #39424f; stroke: #6b7686; stroke-width: 1.5; transition: fill .2s; }
+.lsw-k { fill: #e9eef4; transition: cx .2s; }
+.lsw.on .lsw-b { fill: #e0a400; stroke: #ffc233; }
+.lsw:focus-visible .lsw-b { stroke: #ffffff; stroke-width: 3; }
+.lp-c { fill: #222a35; stroke: #cfd8e3; stroke-width: 2; }
+.lp-f { fill: #6b7686; }
+.lpump.on .lp-c { stroke: #ffc233; }
+.lpump.on .lp-f { fill: #ffc233; }
+.lpump.on .lp-fan { animation: spin 0.9s linear infinite; transform-box: view-box; transform-origin: 326px 110px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lg-ins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.lg-in { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 8px 6px; border-radius: 14px; border: 2px solid var(--line); background: var(--surf); color: var(--ink); font: 600 14px/1.2 var(--B); cursor: pointer; }
+.lg-in b { font: 800 22px/1 var(--D); }
+.lg-in[aria-pressed="true"] { border-color: #e0a400; background: #fff4cc; color: #5c4300; }
+.lg-in:disabled { cursor: default; opacity: .7; }
+.lg-key { font-size: 13.5px; color: var(--mute); margin-top: 6px; text-align: center; }
+.lg-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.lg-out { font-weight: 700; font-size: 17px; }
+.lg-out b { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--line); }
+.lg-out b.on { background: #ffc233; color: #3d2c00; }
+.lg-bug { background: var(--bad); color: #fff; }
+.lg-bug.nope { animation: shake .35s; }
+.lg-log { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.lg-log summary { font-weight: 700; cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; }
+.lg-n { color: var(--mute); font-weight: 600; font-size: 14px; }
+.lg-log table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; font-size: 14px; text-align: center; }
+.lg-log th { font-size: 12px; line-height: 1.2; color: var(--mute); font-weight: 700; padding: 4px 2px; vertical-align: bottom; }
+.lg-log td { padding: 4px 2px; border-top: 1px solid var(--line); font-weight: 700; }
+.lg-log .sc { display: none; }
+.lg-done .lg-log .sc { display: table-cell; }
+.lg-log tr.cur td { background: var(--ths); }
+.lg-log tr.bug td { background: var(--bad-bg); color: var(--bad); }
+.lg-fix { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--good-bg); color: var(--ink); font-size: 15.5px; }
+.lg-fix b { color: var(--good); }
+@media (prefers-reduced-motion: reduce) {
+  .radar-svg .sweep, .radar-svg .ralert circle, .lpump.on .lp-fan { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -872,7 +984,57 @@ window.EK_UI = {
     quiz_r1: 'Right on the first try!',
     quiz_r2: 'Got it on the second try.',
     quiz_r0: 'A tricky one. Read why below.',
-    quiz_again: 'Not quite. Try once more.'
+    quiz_again: 'Not quite. Try once more.',
+
+    prem_q1: 'Step 1 · The cover pays {pay} per hectare in any year the monsoon brings less than {t} mm of rain. Tap every year that would have paid out.',
+    prem_q2: 'Step 2 · {n} dry years out of {y}. Now set the yearly price (the premium) per hectare. It must pay the claims, plus a margin for running costs and bad luck.',
+    prem_axis: 'Monsoon rain in mm, year by year',
+    prem_bar: '{yr}: {mm} mm',
+    prem_trig: 'Pays below {t} mm',
+    prem_marked: 'Marked {n} years',
+    prem_check: 'Check my years',
+    prem_h1: 'Not quite: {ok} right, {miss} missed, {extra} extra. Look for bars whose top is below the dashed line.',
+    prem_reveal: 'Here are the dry years. Let’s price it.',
+    prem_price: 'Price per hectare per year',
+    prem_in: 'Collected in {y} years',
+    prem_out: 'Paid out in claims',
+    prem_net: 'Company result',
+    prem_fund: 'Company balance, year by year:',
+    prem_go: 'Submit my price',
+    prem_note: 'Illustrative rainfall, not real weather-station data.',
+    prem_done: 'Your price: {p} per hectare. Expected claims: {n} dry years × {pay} ÷ {y} years = {e} a year.',
+    prem_fair: ' That pays the claims with a sensible margin for costs and bad years. A fair price!',
+    prem_thin: ' That barely covers the claims, with nothing left for running costs or a run of bad years.',
+    prem_loss: ' That is less than the expected claims, so the company loses money over time.',
+    prem_high: ' That is far more than the claims cost. A fair range here is about {lo}–{hi}.',
+
+    radar_label: 'Radar screen showing {list}',
+    radar_key: 'FL350 means 35,000 feet. Planes must be at least 1,000 ft apart in height, or 5 nautical miles (about 9 km) apart on the screen.',
+    radar_alert: 'CONFLICT',
+    radar_safe: 'Safe: every pair stays apart.',
+    radar_bad: 'Too close: {a} and {b} at the same height, only {nm} NM apart.',
+    radar_r1: 'Separation kept on the first try. That is exactly the job.',
+    radar_r2: 'Safe on the second try. In real life there is rarely a second go.',
+    radar_r0: 'Both instructions left planes too close. The safe one is shown above.',
+
+    logic_spec: 'Specification',
+    logic_svg: 'Logic circuit: a NOT gate, an AND gate and an OR gate drive the pump motor',
+    logic_key: '1 = yes / on · 0 = no / off. Tap the inputs to test.',
+    logic_chip: 'Chip says',
+    logic_on: 'Motor ON',
+    logic_off: 'Motor OFF',
+    logic_pon: 'ON',
+    logic_poff: 'OFF',
+    logic_bug: 'Report bug',
+    logic_table: 'Test log',
+    logic_count: '({n} of 8 tested)',
+    logic_spec_col: 'Spec',
+    logic_fix: 'The fix',
+    logic_hint: 'Press “Report bug” only when the chip does something the spec does not allow. Two wrong reports and your lead takes over.',
+    logic_nobug: 'Not a bug: for these inputs the spec also says {out}. Reports left: {left}.',
+    logic_found: 'Bug found! With the tank full and the button pressed, the chip runs the pump, so the tank overflows. The spec says the pump must stop.',
+    logic_missed: 'The bug: with the tank full and the button pressed, the chip still runs the pump. The spec says it must stop.',
+    logic_tests: ' You tested {n} of the 8 input combinations.'
   };
   var hi = {
     dose_scale: 'तेंदुए वाला पिंजरा − ख़ाली पिंजरा',
@@ -927,7 +1089,57 @@ window.EK_UI = {
     quiz_r1: 'पहली बार में सही!',
     quiz_r2: 'दूसरी कोशिश में सही।',
     quiz_r0: 'यह मुश्किल था। नीचे कारण पढ़ें।',
-    quiz_again: 'पूरी तरह सही नहीं। एक बार और कोशिश करें।'
+    quiz_again: 'पूरी तरह सही नहीं। एक बार और कोशिश करें।',
+
+    prem_q1: 'चरण 1 · यह बीमा हर उस साल {pay} प्रति हेक्टेयर देता है, जब मानसून में {t} मि.मी. से कम बारिश हो। हर वह साल चुनिए जिसमें भुगतान होता।',
+    prem_q2: 'चरण 2 · {y} में से {n} सूखे साल। अब प्रति हेक्टेयर सालाना क़ीमत (प्रीमियम) तय कीजिए। उससे दावे चुकें, और ख़र्च व बुरे सालों के लिए कुछ गुंजाइश भी बचे।',
+    prem_axis: 'हर साल मानसून की बारिश, मि.मी. में',
+    prem_bar: '{yr}: {mm} मि.मी.',
+    prem_trig: '{t} मि.मी. से नीचे भुगतान',
+    prem_marked: '{n} साल चुने',
+    prem_check: 'मेरे साल जाँचें',
+    prem_h1: 'पूरी तरह सही नहीं: {ok} सही, {miss} छूटे, {extra} ज़्यादा। वे खंभे देखिए जिनका सिरा डैश वाली रेखा से नीचे है।',
+    prem_reveal: 'ये रहे सूखे साल। अब क़ीमत तय करते हैं।',
+    prem_price: 'प्रति हेक्टेयर सालाना क़ीमत',
+    prem_in: '{y} साल में जमा',
+    prem_out: 'दावों में चुकाया',
+    prem_net: 'कंपनी का नतीजा',
+    prem_fund: 'साल-दर-साल कंपनी का बैलेंस:',
+    prem_go: 'मेरी क़ीमत जमा करें',
+    prem_note: 'उदाहरण के आँकड़े, किसी असली मौसम केंद्र के नहीं।',
+    prem_done: 'आपकी क़ीमत: {p} प्रति हेक्टेयर। अनुमानित दावे: {n} सूखे साल × {pay} ÷ {y} साल = {e} सालाना।',
+    prem_fair: ' इससे दावे चुकते हैं और ख़र्च व बुरे सालों के लिए समझदार गुंजाइश भी बचती है। सही क़ीमत!',
+    prem_thin: ' इससे मुश्किल से दावे चुकते हैं, ख़र्च या लगातार बुरे सालों के लिए कुछ नहीं बचता।',
+    prem_loss: ' यह अनुमानित दावों से कम है, इसलिए समय के साथ कंपनी को घाटा होगा।',
+    prem_high: ' यह दावों की लागत से बहुत ज़्यादा है। यहाँ सही दायरा लगभग {lo}–{hi} है।',
+
+    radar_label: 'रडार स्क्रीन: {list}',
+    radar_key: 'FL350 का मतलब 35,000 फ़ुट। विमानों के बीच ऊँचाई में कम से कम 1,000 फ़ुट, या स्क्रीन पर 5 नॉटिकल मील (लगभग 9 किमी) की दूरी होनी चाहिए।',
+    radar_alert: 'टकराव का ख़तरा',
+    radar_safe: 'सुरक्षित: हर जोड़ा दूर रहा।',
+    radar_bad: 'बहुत क़रीब: {a} और {b} एक ही ऊँचाई पर, सिर्फ़ {nm} NM दूर।',
+    radar_r1: 'पहली बार में दूरी बनी रही। यही असली काम है।',
+    radar_r2: 'दूसरी कोशिश में सुरक्षित। असल ज़िंदगी में दूसरा मौक़ा कम मिलता है।',
+    radar_r0: 'दोनों निर्देशों में विमान बहुत क़रीब आ गए। सुरक्षित निर्देश ऊपर दिखाया गया है।',
+
+    logic_spec: 'स्पेसिफ़िकेशन (नियम)',
+    logic_svg: 'लॉजिक सर्किट: एक NOT गेट, एक AND गेट और एक OR गेट पंप मोटर चलाते हैं',
+    logic_key: '1 = हाँ / चालू · 0 = नहीं / बंद। जाँचने के लिए इनपुट दबाएँ।',
+    logic_chip: 'चिप का जवाब',
+    logic_on: 'मोटर चालू',
+    logic_off: 'मोटर बंद',
+    logic_pon: 'चालू',
+    logic_poff: 'बंद',
+    logic_bug: 'बग रिपोर्ट करें',
+    logic_table: 'टेस्ट लॉग',
+    logic_count: '(8 में से {n} जाँचे)',
+    logic_spec_col: 'नियम',
+    logic_fix: 'सुधार',
+    logic_hint: '“बग रिपोर्ट करें” तभी दबाएँ जब चिप वह करे जिसकी नियम इजाज़त नहीं देता। दो ग़लत रिपोर्ट पर आपकी लीड काम सँभाल लेंगी।',
+    logic_nobug: 'बग नहीं: इन इनपुट पर नियम भी {out} ही कहता है। बची रिपोर्ट: {left}।',
+    logic_found: 'बग मिल गया! टंकी भरी हो और बटन दबा हो, तो चिप पंप चला देती है और टंकी उफन जाती है। नियम कहता है पंप रुकना चाहिए।',
+    logic_missed: 'बग यह था: टंकी भरी हो और बटन दबा हो, तब भी चिप पंप चलाती रहती है। नियम कहता है उसे रुकना चाहिए।',
+    logic_tests: ' आपने 8 में से {n} इनपुट जोड़ियाँ जाँचीं।'
   };
   Object.keys(en).forEach(function (k) { U.en[k] = en[k]; });
   Object.keys(hi).forEach(function (k) { U.hi[k] = hi[k]; });
@@ -1076,7 +1288,11 @@ window.EK_UI = {
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
     music: '<path d="M9 18V5.5l10.5-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
     leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l8-8"/>',
-    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
+    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    umbrella: '<path d="M3.5 12.5a8.5 8.5 0 0 1 17 0c-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0z"/><path d="M12 12v6a2 2 0 0 1-4 0M12 4v-1"/>',
+    radar: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/><circle cx="8.6" cy="14.6" r="1.3"' + F + '/>',
+    plane: '<path d="M12 3c.8 0 1.4.9 1.4 2v4l7.1 4.2v1.9l-7.1-2.1v4.1l2.1 1.5V20.5L12 19.6l-3.5.9v-1.9l2.1-1.5V13l-7.1 2.1v-1.9L10.6 9V5c0-1.1.6-2 1.4-2z"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/>'
   };
   A.icon = function (name, size) {
     size = size || 20;
@@ -1172,6 +1388,18 @@ window.EK_UI = {
       x += w + 2 + r() * 4;
     }
     return s;
+  }
+
+  // A small airliner seen from the side, nose to the left
+  function plane(x, y, c, accent, sc, lights) {
+    var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ') rotate(-6)">';
+    if (lights) s += '<path d="M-31 0L-120 26L-120 -8Z" fill="#fff6c8" opacity=".16"/>';
+    s += P('M18 -5L29 -19H35L31 -4Z', accent) +
+      P('M-31 0C-31 -4 -26 -6 -19 -6H24C30 -6 34 -3 36 0C34 3 30 4 24 4H-19C-26 4 -31 3 -31 0Z', c('#eef1f5')) +
+      P('M-6 1L9 13H16L9 1Z', c('#b9c3cf')) + P('M24 -1L33 -2L33 1L24 1Z', c('#b9c3cf'));
+    for (var i = 0; i < 8; i++) s += '<circle cx="' + (-20 + i * 5) + '" cy="-2.2" r="1" fill="' + c('#5b6b80') + '"/>';
+    if (lights) s += '<circle cx="-30" cy="0.5" r="2.2" fill="#fff6c8"/><circle cx="2" cy="12" r="1.6" fill="#ff5a4f"/>';
+    return s + '</g>';
   }
 
   /* ---------- career scenes (viewBox 0 0 400 200) ---------- */
@@ -1272,6 +1500,75 @@ window.EK_UI = {
         '<rect x="332" y="123" width="7" height="9" fill="' + c('#6b4a30') + '"/>';
       s += drone(250, 62, c, acc, 1, true);
       return s;
+    },
+
+    chart: function (c, h, acc) {
+      var r = rng(13), s = '';
+      s += P('M0 112C40 92 70 96 104 84C140 72 170 96 214 90C260 84 300 66 346 78C370 84 388 90 400 88V200H0Z', c('#7fa47a'));
+      s += P('M0 130C70 120 150 126 220 122C290 118 350 126 400 122V200H0Z', c('#a7b86a'));
+      for (var i = 0; i < 7; i++) s += P('M' + (i * 64 - 40) + ' 200L' + (i * 64 + 14) + ' 126H' + (i * 64 + 44) + 'L' + (i * 64 + 22) + ' 200Z', c(i % 2 ? '#c9b37a' : '#93ad57'), ' opacity=".75"');
+      s += '<g fill="' + c('#7c8696') + '"><ellipse cx="300" cy="40" rx="46" ry="18"/><ellipse cx="268" cy="47" rx="30" ry="14"/><ellipse cx="336" cy="48" rx="32" ry="13"/><ellipse cx="306" cy="28" rx="26" ry="16"/></g>';
+      for (var k = 0; k < 18; k++) {
+        var x = 248 + r() * 116, y = 62 + r() * 44;
+        s += '<path d="M' + f1(x) + ' ' + f1(y) + 'l-4 12" stroke="' + c('#9cc3e4') + '" stroke-width="1.6" stroke-linecap="round"/>';
+      }
+      s += '<rect y="160" width="400" height="40" fill="' + c('#6d4c35') + '"/><rect y="160" width="400" height="3" fill="' + c('#8d6748') + '"/>';
+      s += '<g transform="translate(-22 0)">' + P('M118 96H254V156H118Z', c('#20232a')) + '<rect x="123" y="101" width="126" height="50" fill="' + c('#f4f6f8') + '"/>';
+      [34, 26, 14, 30, 38, 11, 28, 32, 16, 36].forEach(function (b, j) {
+        s += '<rect x="' + f1(129 + j * 11.8) + '" y="' + (147 - b) + '" width="8" height="' + b + '" fill="' + (b < 20 ? acc : c('#4f9fe0')) + '"/>';
+      });
+      s += '<path d="M126 127H246" stroke="' + c('#c0392b') + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
+      s += '<rect x="178" y="156" width="16" height="5" fill="' + c('#2b2f37') + '"/>' + P('M158 161H214L218 165H154Z', c('#b9bdc7')) + '</g>';
+      s += '<g transform="translate(-34 0)"><path d="M320 160V112" stroke="' + c('#3a3f4b') + '" stroke-width="3"/><path d="M320 160q0 7 -7 7" stroke="' + c('#3a3f4b') + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      s += P('M282 114a38 30 0 0 1 76 0c-6-5-13-5-19 0c-6-5-13-5-19 0c-6-5-13-5-19 0c-6-5-13-5-19 0z', acc) +
+        '<path d="M301 112.5Q306 92 320 84M339 112.5Q334 92 320 84" stroke="#000000" stroke-opacity=".18" stroke-width="1.5" fill="none"/>' +
+        '<path d="M320 84v-5" stroke="' + c('#3a3f4b') + '" stroke-width="3" stroke-linecap="round"/></g>';
+      s += '<g transform="translate(18 6) rotate(-8 60 170)"><rect x="34" y="150" width="54" height="28" rx="2" fill="' + c('#f7f3ea') + '"/><path d="M40 158h40M40 165h40M40 172h26" stroke="' + c('#c9c2b2') + '" stroke-width="1.6"/></g>';
+      return s;
+    },
+
+    tower: function (c, h, acc, night) {
+      var s = '', lit = night ? '#ffd46e' : c('#9fd0e8');
+      s += P('M0 132C80 126 160 130 240 128C300 126 360 131 400 129V200H0Z', c('#93a37f'));
+      s += '<rect y="146" width="400" height="54" fill="' + c('#7d8c6c') + '"/>';
+      s += '<rect x="282" y="126" width="118" height="22" fill="' + c('#c9ccd4') + '"/><rect x="282" y="124" width="118" height="4" fill="' + c('#9aa0ab') + '"/>';
+      for (var w = 0; w < 9; w++) s += '<rect x="' + (288 + w * 12.5) + '" y="132" width="8" height="9" fill="' + lit + '" opacity="' + (night ? 1 : 0.8) + '"/>';
+      s += P('M170 146H230L334 200H66Z', c('#43474f'));
+      [[150, 153], [157, 162], [167, 174], [180, 189], [194, 200]].forEach(function (d) {
+        s += '<path d="M200 ' + d[0] + 'V' + d[1] + '" stroke="' + c('#f4f1e6') + '" stroke-width="' + f1(1 + (d[0] - 146) / 18) + '"/>';
+      });
+      for (var i = 0; i < 7; i++) {
+        var t = i / 6, y = 147 + 52 * t, rr = 0.9 + t * 1.8, ly = night ? '#ffe9a8' : c('#f4f1e6');
+        s += '<circle cx="' + f1(170 - 104 * t) + '" cy="' + f1(y) + '" r="' + f1(rr) + '" fill="' + ly + '"/><circle cx="' + f1(230 + 104 * t) + '" cy="' + f1(y) + '" r="' + f1(rr) + '" fill="' + ly + '"/>';
+      }
+      s += '<g transform="translate(54 0)">' + P('M64 150V74H80V150Z', c('#d9d4c7')) + P('M60 150H84V146H60Z', c('#b3ad9e'));
+      s += P('M48 74L55 55H89L96 74Z', c('#5d6675')) + '<rect x="57" y="59" width="30" height="11" fill="' + lit + '"/>' +
+        '<path d="M64.5 59v11M72 59v11M79.5 59v11" stroke="' + c('#5d6675') + '" stroke-width="1.5"/>' +
+        P('M50 55H94L87 48H57Z', c('#3d4350')) + '<path d="M72 48V34" stroke="' + c('#3d4350') + '" stroke-width="2"/><circle cx="72" cy="33" r="2.4" fill="#ff4d4d"/></g>';
+      s += '<path d="M352 124V100" stroke="' + c('#8a909b') + '" stroke-width="3"/><g transform="rotate(-18 352 96)">' + P('M334 96Q352 84 370 96Q352 108 334 96Z', c('#e6e8ec')) + '</g>';
+      s += plane(262, 68, c, acc, 1, night || h > 17.6 || h < 6.4);
+      return s;
+    },
+
+    chip: function (c, h, acc, night) {
+      var r = rng(23), s = '';
+      s += skyline(-6, 406, 156, c, r, night, 40, 104);
+      s += '<circle cx="38" cy="126" r="26" fill="' + c('#4f8a4a') + '"/><circle cx="64" cy="136" r="20" fill="' + c('#5e9a52') + '"/><rect x="44" y="140" width="5" height="18" fill="' + c('#5a4632') + '"/>';
+      s += '<rect y="156" width="400" height="44" fill="' + c('#3c4250') + '"/><rect y="156" width="400" height="3" fill="' + c('#566074') + '"/>';
+      s += P('M94 98H206V152H94Z', c('#1b1f27')) + '<rect x="98" y="102" width="104" height="46" fill="' + c('#0e1218') + '"/>';
+      ['M102 113h10v-6h14v6h8v-6h18v6h10v-6h14v6h22', 'M102 127h22v-6h22v6h22v-6h22v6h10', 'M102 141h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h14'].forEach(function (d, i) {
+        s += '<path d="' + d + '" stroke="' + (i === 1 ? acc : c(i ? '#7cc4ff' : '#5fe3a1')) + '" stroke-width="1.6" fill="none"/>';
+      });
+      s += '<rect x="144" y="152" width="12" height="5" fill="' + c('#2b2f37') + '"/>';
+      s += P('M214 98H318V152H214Z', c('#1b1f27')) + '<rect x="218" y="102" width="96" height="46" fill="' + c('#101521') + '"/>';
+      var cols = ['#e86a6a', '#6ab0e8', '#e8c46a', '#8ae86a', '#c46ae8'];
+      for (var k = 0; k < 16; k++) s += '<rect x="' + f1(222 + r() * 76) + '" y="' + f1(106 + r() * 30) + '" width="' + f1(6 + r() * 12) + '" height="' + f1(4 + r() * 7) + '" fill="' + c(cols[k % 5]) + '" opacity=".75"/>';
+      s += '<rect x="260" y="152" width="12" height="5" fill="' + c('#2b2f37') + '"/>';
+      s += '<g transform="translate(206 178) scale(.7)">';
+      for (var p = -2; p <= 2; p++) s += '<path d="M' + (p * 8) + ' -24v-7M' + (p * 8) + ' 24v7M-24 ' + (p * 8) + 'h-7M24 ' + (p * 8) + 'h7" stroke="' + c('#d9b45a') + '" stroke-width="3"/>';
+      s += '<rect x="-24" y="-24" width="48" height="48" rx="4" fill="' + c('#1e232b') + '"/><rect x="-14" y="-14" width="28" height="28" rx="2" fill="' + acc + '"/>' +
+        '<path d="M-9 -7h7v7h11M-9 6h6v-4M4 -9v5h5" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".75"/></g>';
+      return s;
     }
   };
 
@@ -1311,7 +1608,7 @@ window.EK_UI = {
     return '<svg class="scn" viewBox="0 0 400 200" preserveAspectRatio="' + (o.fit || 'xMidYMax slice') + '" role="img" aria-label="' + (o.label || '') + '">' + pre + body + '</svg>';
   };
 
-  /* Home-page horizon: one dawn, five careers */
+  /* Home-page horizon: one dawn, many careers */
   A.panorama = function () {
     var h = 6.9, c = lighter(h), r = rng(21), s = '';
     var W = 1200, H = 320;
@@ -1341,8 +1638,9 @@ window.EK_UI = {
       s += '<path d="M' + f1(1040 + (xb - 1040) * 0.12) + ' 244L' + f1(xb) + ' 320" stroke="' + c('#4f7a31') + '" stroke-width="2"/>';
     }
     s += drone(1030, 150, c, '#ff7a1a', 1.5, true);
+    s += '<path d="M660 112C700 104 760 100 806 96" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45" fill="none"/>' + plane(830, 94, c, '#2f55c8', 0.8, false);
     s += P('M0 300C300 292 900 292 1200 300V320H0Z', c('#3f6e2f'));
-    return '<svg class="pano-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dawn horizon: a leopard in sugarcane fields, an island with palm trees, a city skyline, and a drone over farm fields">' + s + '</svg>';
+    return '<svg class="pano-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dawn horizon: a leopard in sugarcane fields, an island with palm trees, a city skyline, a drone over farm fields and a plane overhead">' + s + '</svg>';
   };
 
   /* Ending seal: a round stamp with the career's icon */
@@ -3361,6 +3659,1203 @@ EkDin.add({
 
 </script>
 <script>
+/* Actuary. Researched and fact-checked 2026-12-09. Story, company and people are fictional; the rainfall data is illustrative.
+   Exam and appointment rules follow the Institute of Actuaries of India (IAI) and IRDAI; crop insurance follows India's weather-based scheme. */
+EkDin.add({
+  id: 'actuary',
+  theme: '#b8325e',
+  scene: 'chart',
+  cardHour: 10,
+  title: { en: 'Actuary', hi: 'एक्चुअरी' },
+  hook: { en: 'A failing monsoon, a deadline and 2 lakh farmers. Set the price of the insurance that pays them when the rain doesn’t come.', hi: 'धोखा देता मानसून, एक डेडलाइन और 2 लाख किसान। उस बीमे की क़ीमत तय कीजिए जो बारिश न आने पर उन्हें पैसा देगा।' },
+  persona: { en: 'You are Nandini Joshi, 25, an actuarial analyst at a general insurance company in Pune. You grew up in Latur and have passed 6 of the 13 actuarial exams so far.', hi: 'आप हैं नंदिनी जोशी, 25 साल, पुणे की एक जनरल इंश्योरेंस कंपनी में एक्चुअरियल एनालिस्ट। आप लातूर में पली-बढ़ी हैं और अब तक 13 में से 6 एक्चुअरियल परीक्षाएँ पास कर चुकी हैं।' },
+  streams: ['pcm', 'commerce'],
+  facts: {
+    stream: { en: 'Maths in Class 11–12 (PCM or Commerce)', hi: 'कक्षा 11–12 में गणित (PCM या कॉमर्स)' },
+    exam: { en: 'ACET (Actuarial Common Entrance Test)', hi: 'ACET (एक्चुअरियल कॉमन एंट्रेंस टेस्ट)' },
+    years: { en: 'Degree + 13 exams, often 5–10 years', hi: 'डिग्री + 13 परीक्षाएँ, अक्सर 5–10 साल' },
+    start: { en: '₹4–7 lakh / year (varies)', hi: '₹4–7 लाख / साल (अलग-अलग)' }
+  },
+  stats: [
+    { id: 'fair', icon: 'umbrella', label: { en: 'Fair to farmers', hi: 'किसानों से न्याय' } },
+    { id: 'model', icon: 'chart', label: { en: 'Accurate numbers', hi: 'सटीक आँकड़े' } },
+    { id: 'money', icon: 'rupee', label: { en: 'Company health', hi: 'कंपनी की सेहत' } }
+  ],
+  start: 'intro',
+  nodes: {
+    intro: {
+      type: 'scene', time: '09:20',
+      place: { en: 'Insurance office, Pune', hi: 'बीमा कंपनी का दफ़्तर, पुणे' },
+      text: {
+        en: 'Rain drums on the office window in Pune, but a few hundred kilometres east, in Marathwada, many fields depend on a monsoon that often fails. Your company wants to bid for one district in the government’s weather-based crop insurance scheme: cover for about 2 lakh farmers that pays out when the rain fails. Your boss, Mr. Fernandes, is the company’s Appointed Actuary. He needs your price for the 5:30 pm meeting with the CEO. Bids close tomorrow.',
+        hi: 'पुणे में दफ़्तर की खिड़की पर बारिश बरस रही है, पर कुछ सौ किलोमीटर पूरब, मराठवाड़ा में, कई खेत उस मानसून पर टिके हैं जो अक्सर धोखा दे जाता है। आपकी कंपनी सरकार की मौसम-आधारित फ़सल बीमा योजना में एक ज़िले के लिए बोली लगाना चाहती है: लगभग 2 लाख किसानों का बीमा, जो बारिश न होने पर पैसा देगा। आपके बॉस, मिस्टर फ़र्नांडिस, कंपनी के अपॉइंटेड एक्चुअरी हैं। उन्हें शाम 5:30 की CEO मीटिंग के लिए आपकी क़ीमत चाहिए। बोली कल बंद हो रही है।'
+      },
+      next: 'task'
+    },
+
+    task: {
+      type: 'task', widget: 'premium', time: '10:15',
+      place: { en: 'Your desk, 6th floor', hi: 'आपकी डेस्क, छठी मंज़िल' },
+      text: {
+        en: 'Pricing starts with the past. Here are 20 monsoons recorded at the district’s weather station. First find the years when the cover would have paid out, then set a price.',
+        hi: 'क़ीमत तय करना अतीत से शुरू होता है। ये रहे ज़िले के मौसम केंद्र पर दर्ज 20 मानसून। पहले वे साल खोजिए जिनमें बीमा भुगतान करता, फिर क़ीमत तय कीजिए।'
+      },
+      data: {
+        from: 2006,
+        rain: [742, 815, 548, 690, 905, 760, 512, 698, 640, 870, 731, 566, 802, 655, 948, 709, 571, 688, 779, 836],
+        trigger: 600, payout: 10000, min: 500, max: 5000, step: 100, start: 1000
+      },
+      fx: { win: { model: 2 }, lose: { model: -2 } },
+      real: {
+        en: 'Actuaries price weather insurance from decades of rainfall records: how often the trigger was hit and how much would have been paid. Then they add a margin for costs, uncertainty and climate trends. In India’s crop insurance schemes, farmers pay at most 2% of the sum insured for kharif crops; the central and state governments pay the rest of the premium.',
+        hi: 'एक्चुअरी मौसम बीमा की क़ीमत दशकों के बारिश रिकॉर्ड से तय करते हैं: ट्रिगर कितनी बार छुआ गया और कितना भुगतान होता। फिर वे ख़र्च, अनिश्चितता और जलवायु के बदलते रुझान के लिए गुंजाइश जोड़ते हैं। भारत की फ़सल बीमा योजनाओं में ख़रीफ़ फ़सलों के लिए किसान बीमा राशि का अधिकतम 2% देते हैं; बाक़ी प्रीमियम केंद्र और राज्य सरकारें देती हैं।'
+      },
+      check: 'ok',
+      next: 'a'
+    },
+
+    a: {
+      type: 'choice', time: '12:30',
+      place: { en: 'Meeting room, 6th floor', hi: 'मीटिंग रूम, छठी मंज़िल' },
+      text: {
+        en: 'Mr. Arora from sales storms in. “Our competitor will bid lower. Cut your price by 30% and we win the district. Two lakh farmers, think of the market share!”',
+        hi: 'सेल्स से मिस्टर अरोड़ा तेज़ी से अंदर आते हैं। “हमारा प्रतिस्पर्धी कम बोली लगाएगा। अपनी क़ीमत 30% घटाओ और ज़िला हमारा। दो लाख किसान, मार्केट शेयर के बारे में सोचो!”'
+      },
+      choices: [
+        {
+          label: { en: 'Show him what a 30% cut means in a drought year, and offer safer ways to compete, such as sharing the risk with a reinsurer.', hi: 'उन्हें दिखाओ कि सूखे के साल में 30% कटौती का क्या मतलब है, और मुक़ाबले के सुरक्षित तरीक़े सुझाओ, जैसे जोखिम को किसी रीइंश्योरर के साथ बाँटना।' },
+          fx: { money: 1, model: 1, fair: 1 }, pro: true,
+          out: {
+            en: 'He stares at your chart for a long minute: one dry year wipes out the profit of three good ones. “So we’d win the bid and lose the money?” He agrees to bid at your price, with reinsurance to share the worst years.',
+            hi: 'वे काफ़ी देर तक आपका चार्ट देखते हैं: एक सूखा साल तीन अच्छे सालों का मुनाफ़ा डुबो देता है। “यानी बोली जीतेंगे और पैसा हारेंगे?” वे आपकी क़ीमत पर, सबसे बुरे सालों का बोझ बाँटने के लिए रीइंश्योरेंस के साथ, बोली लगाने को मान जाते हैं।'
+          },
+          real: {
+            en: 'Insurers pass part of their biggest risks to reinsurers, which are insurance companies for insurance companies. Actuaries test a price against bad years, not just the average year.',
+            hi: 'बीमा कंपनियाँ अपने सबसे बड़े जोखिम का हिस्सा रीइंश्योरर को देती हैं, जो बीमा कंपनियों की बीमा कंपनियाँ हैं। एक्चुअरी क़ीमत को सिर्फ़ औसत साल पर नहीं, बुरे सालों पर भी परखते हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Cut it by 30%. Winning matters, and maybe it will rain.', hi: '30% घटा दो। जीतना ज़रूरी है, और शायद बारिश हो जाए।' },
+          fx: { money: -2, model: -1 }, set: 'cut',
+          out: {
+            en: 'Mr. Arora is delighted. Then your boss asks you to sign the pricing note, and it is your name on the page.',
+            hi: 'मिस्टर अरोड़ा ख़ुश हो जाते हैं। फिर आपके बॉस आपसे प्राइसिंग नोट पर दस्तख़त करने को कहते हैं, और उस पन्ने पर आपका नाम है।'
+          },
+          real: {
+            en: 'Underpricing to win business is a classic way for insurers to get into trouble. India’s insurance regulator, IRDAI, requires insurers to hold enough capital to keep paying claims in bad years.',
+            hi: 'कारोबार जीतने के लिए कम क़ीमत लगाना बीमा कंपनियों के मुश्किल में पड़ने का पुराना तरीक़ा है। भारत का बीमा नियामक IRDAI चाहता है कि कंपनियों के पास बुरे सालों में भी दावे चुकाते रहने लायक़ पूँजी हो।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Raise the price instead. Better to lose the bid than take any risk.', hi: 'उल्टा क़ीमत बढ़ा दो। कोई भी जोखिम लेने से अच्छा है बोली हार जाना।' },
+          fx: { fair: -2 },
+          out: {
+            en: 'The price climbs so high that the district would probably reject it. Your boss overrules you: “Our job is to take risk at a fair price, not to run from it.”',
+            hi: 'क़ीमत इतनी ऊँची हो जाती है कि ज़िला शायद उसे ठुकरा दे। आपके बॉस आपका फ़ैसला पलट देते हैं: “हमारा काम सही क़ीमत पर जोखिम लेना है, उससे भागना नहीं।”'
+          },
+          real: {
+            en: 'An insurer that refuses all risk has no business. Prices that are too high hurt too: in government schemes, taxpayers pay most of the premium.',
+            hi: 'जो बीमा कंपनी हर जोखिम से बचे, उसका कोई कारोबार नहीं। बहुत ऊँची क़ीमत भी नुक़सान करती है: सरकारी योजनाओं में ज़्यादातर प्रीमियम करदाताओं के पैसे से जाता है।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: [{ if: 'cut', go: 'b2' }, { go: 'b1' }]
+    },
+
+    b1: {
+      type: 'choice', time: '15:00',
+      place: { en: 'Video call with the district office', hi: 'ज़िला कार्यालय के साथ वीडियो कॉल' },
+      text: {
+        en: 'On a video call with the district agriculture office, a farmer leader speaks up: “Last year the total rain was normal, but it all fell in two weeks, then nothing for 25 days. Our soybean dried up, and insurance like yours paid nothing. Why?”',
+        hi: 'ज़िला कृषि कार्यालय के साथ वीडियो कॉल पर एक किसान नेता बोलते हैं: “पिछले साल कुल बारिश सामान्य थी, पर सब दो हफ़्ते में बरस गई, फिर 25 दिन कुछ नहीं। हमारा सोयाबीन सूख गया, और आपके जैसे बीमे ने कुछ नहीं दिया। क्यों?”'
+      },
+      choices: [
+        {
+          label: { en: 'Explain honestly why it didn’t pay, and propose a dry-spell trigger, so long gaps between rains also pay out.', hi: 'ईमानदारी से समझाओ कि भुगतान क्यों नहीं हुआ, और “सूखे अंतराल” का ट्रिगर जोड़ने का प्रस्ताव दो, ताकि बारिश के बीच लंबे अंतराल पर भी भुगतान हो।' },
+          fx: { fair: 2, model: 1 }, pro: true,
+          out: {
+            en: 'He isn’t fully satisfied, but he understands. Your new trigger raises the price a little, and the district officer says the cover finally matches what farmers see in their fields.',
+            hi: 'वे पूरी तरह संतुष्ट नहीं, पर बात समझ जाते हैं। आपका नया ट्रिगर क़ीमत थोड़ी बढ़ाता है, और ज़िला अधिकारी कहते हैं कि अब बीमा आख़िरकार वही दिखाता है जो किसान अपने खेत में देखते हैं।'
+          },
+          real: {
+            en: 'Weather insurance pays on the rainfall measured at a weather station, not on the damage in each farm. That gap is called basis risk. India’s weather-based crop insurance can cover dry spells, deficit rain, excess rain and more, as set out in each term sheet.',
+            hi: 'मौसम बीमा हर खेत के नुक़सान पर नहीं, मौसम केंद्र पर मापी गई बारिश पर भुगतान करता है। इस अंतर को “बेसिस रिस्क” कहते हैं। भारत का मौसम-आधारित फ़सल बीमा हर टर्म शीट के मुताबिक़ सूखे अंतराल, कम बारिश, ज़्यादा बारिश और कई चीज़ें कवर कर सकता है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Tell him the policy rules are fixed, and politely end the call.', hi: 'उन्हें बताओ कि पॉलिसी के नियम तय हैं, और विनम्रता से कॉल ख़त्म करो।' },
+          fx: { fair: -2 },
+          out: {
+            en: 'Technically true. A week later a local newspaper runs the headline “Insurance that never pays”, and fewer farmers sign up next season.',
+            hi: 'तकनीकी रूप से सही। एक हफ़्ते बाद स्थानीय अख़बार में सुर्ख़ी छपती है, “बीमा जो कभी देता ही नहीं”, और अगले सीज़न कम किसान जुड़ते हैं।'
+          },
+          real: {
+            en: 'If people stop trusting insurance, they stop buying it. Actuaries have to think about how a product works for real customers, not only whether the formula is right.',
+            hi: 'अगर लोग बीमे पर भरोसा खो दें, तो उसे ख़रीदना छोड़ देते हैं। एक्चुअरी को सोचना होता है कि उत्पाद असली ग्राहकों के लिए कैसे काम करता है, सिर्फ़ यह नहीं कि फ़ॉर्मूला सही है।'
+          },
+          check: 'varies'
+        },
+        {
+          label: { en: 'Promise that the company will pay his village anyway.', hi: 'वादा कर दो कि कंपनी उनके गाँव को फिर भी भुगतान करेगी।' },
+          fx: { fair: -1, money: -1 },
+          out: {
+            en: 'You have no power to make that promise. Your boss has to call back and withdraw it, and the farmers feel let down twice.',
+            hi: 'आपके पास ऐसा वादा करने का अधिकार नहीं है। आपके बॉस को वापस फ़ोन करके वादा वापस लेना पड़ता है, और किसान दोहरा धोखा महसूस करते हैं।'
+          },
+          real: {
+            en: 'Claims are paid by the policy terms. An actuary can improve the next product, but cannot promise payouts outside the contract.',
+            hi: 'दावे पॉलिसी की शर्तों के मुताबिक़ चुकाए जाते हैं। एक्चुअरी अगला उत्पाद बेहतर बना सकता है, पर अनुबंध के बाहर भुगतान का वादा नहीं कर सकता।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'c'
+    },
+
+    b2: {
+      type: 'choice', time: '15:00',
+      place: { en: 'Your boss’s cabin', hi: 'बॉस का केबिन' },
+      text: {
+        en: 'Mr. Fernandes reads your pricing note twice. “At this price, one drought like the ones in your chart wipes out three years of profit. As Appointed Actuary, I answer to the board and to IRDAI for these numbers. What do you want to do?”',
+        hi: 'मिस्टर फ़र्नांडिस आपका प्राइसिंग नोट दो बार पढ़ते हैं। “इस क़ीमत पर, आपके चार्ट जैसा एक सूखा तीन साल का मुनाफ़ा डुबो देगा। अपॉइंटेड एक्चुअरी के नाते इन आँकड़ों के लिए मैं बोर्ड और IRDAI को जवाबदेह हूँ। तुम क्या करना चाहती हो?”'
+      },
+      choices: [
+        {
+          label: { en: 'Admit the cut was a mistake, redo the numbers honestly and send corrected figures before the CEO meeting.', hi: 'मान लो कि कटौती ग़लती थी, ईमानदारी से आँकड़े दोबारा बनाओ और CEO मीटिंग से पहले सुधरे हुए आँकड़े भेजो।' },
+          fx: { model: 2, money: 2 }, pro: true,
+          out: {
+            en: 'It’s embarrassing, and Mr. Arora is furious. But the corrected price, with reinsurance attached, reaches the CEO at 5:10 pm.',
+            hi: 'शर्मिंदगी होती है, और मिस्टर अरोड़ा भड़क जाते हैं। पर रीइंश्योरेंस के साथ सुधरी हुई क़ीमत शाम 5:10 बजे CEO तक पहुँच जाती है।'
+          },
+          real: {
+            en: 'Every Indian insurer must have an Appointed Actuary, who must be a Fellow of the Institute of Actuaries of India. Owning a mistake early costs far less than defending it later.',
+            hi: 'भारत की हर बीमा कंपनी में एक अपॉइंटेड एक्चुअरी होना ज़रूरी है, जो इंस्टिट्यूट ऑफ़ एक्चुअरीज़ ऑफ़ इंडिया का फ़ेलो हो। ग़लती जल्दी मान लेना बाद में उसका बचाव करने से कहीं सस्ता है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Defend it: “Droughts like those won’t come back soon.”', hi: 'बचाव करो: “ऐसे सूखे जल्दी दोबारा नहीं आएँगे।”' },
+          fx: { model: -1, money: -1 },
+          out: {
+            en: 'Mr. Fernandes points at your own chart: four dry years in twenty, two of them in the last ten. “Hope is not a pricing method.” He overrules you, and the room goes quiet.',
+            hi: 'मिस्टर फ़र्नांडिस आपके ही चार्ट की ओर इशारा करते हैं: बीस में चार सूखे साल, उनमें से दो पिछले दस सालों में। “उम्मीद क़ीमत तय करने का तरीक़ा नहीं है।” वे आपका फ़ैसला पलट देते हैं, और कमरे में सन्नाटा छा जाता है।'
+          },
+          real: {
+            en: 'The past can’t predict next year, but it is the best guide actuaries have, adjusted for trends such as climate change. Assuming the bad years won’t return is a classic mistake.',
+            hi: 'अतीत अगले साल की भविष्यवाणी नहीं कर सकता, पर एक्चुअरी के पास यही सबसे अच्छा सहारा है, जिसे जलवायु परिवर्तन जैसे रुझानों के हिसाब से बदला जाता है। यह मान लेना कि बुरे साल नहीं लौटेंगे, पुरानी ग़लती है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Quietly change a few assumptions so the cheap price looks justified.', hi: 'चुपचाप कुछ धारणाएँ बदल दो ताकि सस्ती क़ीमत सही लगे।' },
+          fx: { model: -2, fair: -1, money: -1 },
+          out: {
+            en: 'The spreadsheet now “works”. But Mr. Fernandes compares your assumptions with last year’s and spots the change in minutes. Now the problem isn’t the price. It’s trust.',
+            hi: 'अब स्प्रेडशीट “चल” जाती है। पर मिस्टर फ़र्नांडिस आपकी धारणाओं की तुलना पिछले साल से करते हैं और कुछ ही मिनट में बदलाव पकड़ लेते हैं। अब समस्या क़ीमत नहीं, भरोसा है।'
+          },
+          real: {
+            en: 'Bending assumptions to reach the answer someone wants is a serious breach of professional conduct. The Institute of Actuaries of India has conduct standards and can discipline its members.',
+            hi: 'किसी की मनचाही संख्या तक पहुँचने के लिए धारणाएँ मोड़ना पेशेवर आचरण का गंभीर उल्लंघन है। इंस्टिट्यूट ऑफ़ एक्चुअरीज़ ऑफ़ इंडिया के आचरण मानक हैं और वह अपने सदस्यों पर अनुशासनात्मक कार्रवाई कर सकता है।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'c'
+    },
+
+    c: {
+      type: 'choice', time: '17:30',
+      place: { en: 'The CEO’s office', hi: 'CEO का दफ़्तर' },
+      text: {
+        en: 'The CEO has five minutes. “Give me one answer: will we make money on this district next year?”',
+        hi: 'CEO के पास पाँच मिनट हैं। “मुझे एक जवाब दो: क्या अगले साल हम इस ज़िले से पैसा कमाएँगे?”'
+      },
+      choices: [
+        {
+          label: { en: 'Answer in plain words: “Most years, a modest profit. About one year in five, a loss. Over ten years we should come out ahead, with reinsurance for the worst years.”', hi: 'सीधे शब्दों में जवाब दो: “ज़्यादातर सालों में ठीक-ठाक मुनाफ़ा। लगभग पाँच में से एक साल घाटा। दस साल में हम फ़ायदे में रहेंगे, और सबसे बुरे सालों के लिए रीइंश्योरेंस है।”' },
+          fx: { model: 1, money: 1, fair: 1 }, pro: true,
+          out: {
+            en: 'The CEO nods slowly. “The first time an actuary has explained it so I understood.” The bid is approved for tomorrow.',
+            hi: 'CEO धीरे से सिर हिलाते हैं। “पहली बार किसी एक्चुअरी ने ऐसे समझाया कि मुझे समझ आया।” कल की बोली को मंज़ूरी मिल जाती है।'
+          },
+          real: {
+            en: 'A big part of the job is explaining uncertainty to people who aren’t experts. Actuaries speak in ranges and chances, not promises.',
+            hi: 'इस काम का बड़ा हिस्सा ग़ैर-विशेषज्ञों को अनिश्चितता समझाना है। एक्चुअरी वादों में नहीं, दायरों और संभावनाओं में बात करते हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Say “Yes, definitely.” The CEO wants confidence.', hi: 'कह दो “हाँ, बिल्कुल।” CEO को भरोसा चाहिए।' },
+          fx: { model: -2, money: -1 },
+          out: {
+            en: 'Everyone relaxes. Next monsoon the rain fails, and the CEO remembers exactly what you promised.',
+            hi: 'सब राहत की साँस लेते हैं। अगले मानसून बारिश नहीं होती, और CEO को ठीक-ठीक याद है कि आपने क्या वादा किया था।'
+          },
+          real: {
+            en: 'No one can promise the weather. False certainty leads bosses to take risks they don’t understand.',
+            hi: 'मौसम का वादा कोई नहीं कर सकता। झूठा भरोसा बॉस को ऐसे जोखिम लेने पर मजबूर करता है जिन्हें वे समझते नहीं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Walk the CEO through all 40 slides of your model. Let the numbers speak.', hi: 'CEO को अपने मॉडल की सारी 40 स्लाइड दिखाओ। आँकड़ों को बोलने दो।' },
+          fx: { model: 1, money: -1 },
+          out: {
+            en: 'By slide 12 the CEO is checking his phone. “Come back when you can say it in one minute.” The approval slips to tomorrow morning, hours before bids close.',
+            hi: 'स्लाइड 12 तक CEO अपना फ़ोन देखने लगते हैं। “जब एक मिनट में कह सको, तब आना।” मंज़ूरी कल सुबह तक टल जाती है, बोली बंद होने से कुछ ही घंटे पहले।'
+          },
+          real: {
+            en: 'Detailed work matters, but decision-makers need the key message first. The actuarial exams even include a paper on communication.',
+            hi: 'बारीक काम ज़रूरी है, पर फ़ैसला लेने वालों को पहले मुख्य बात चाहिए। एक्चुअरियल परीक्षाओं में तो कम्युनिकेशन का एक पेपर भी है।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'end'
+    }
+  },
+
+  endings: [
+    {
+      id: 'sunk', mood: 'low', if: { stat: 'money', lte: 3 },
+      title: { en: 'In the Red', hi: 'घाटे में' },
+      text: {
+        en: 'The price looked great on the day you set it. Insurers don’t fail on sunny days; they fail in the drought someone said wouldn’t come. Next time, test your price against the worst years.',
+        hi: 'जिस दिन आपने क़ीमत तय की, वह बढ़िया लग रही थी। बीमा कंपनियाँ धूप वाले दिनों में नहीं डूबतीं; वे उस सूखे में डूबती हैं जिसके न आने की बात किसी ने कही थी। अगली बार क़ीमत को सबसे बुरे सालों पर परखिए।'
+      }
+    },
+    {
+      id: 'cold', mood: 'low', if: { stat: 'fair', lte: 3 },
+      title: { en: 'Cold Numbers', hi: 'ठंडे आँकड़े' },
+      text: {
+        en: 'Your maths holds up, but you forgot the people. Insurance only works if the people who need it can afford it and trust it.',
+        hi: 'आपका हिसाब सही है, पर आप लोगों को भूल गईं। बीमा तभी काम करता है जब ज़रूरतमंद उसे ख़रीद सकें और उस पर भरोसा कर सकें।'
+      }
+    },
+    {
+      id: 'trusted', mood: 'best', if: { stat: '*', gte: 21 },
+      title: { en: 'The Number Everyone Trusts', hi: 'भरोसे का आँकड़ा' },
+      text: {
+        en: 'A fair price, honest assumptions and a CEO who finally understands the risk. In Marathwada, two lakh farmers are covered by numbers you can defend.',
+        hi: 'सही क़ीमत, ईमानदार धारणाएँ, और एक CEO जो आख़िरकार जोखिम समझ गए। मराठवाड़ा में दो लाख किसान उन आँकड़ों से सुरक्षित हैं जिनका आप बचाव कर सकती हैं।'
+      }
+    },
+    {
+      id: 'grind', mood: 'mid',
+      title: { en: 'Still Calculating', hi: 'हिसाब जारी है' },
+      text: {
+        en: 'Some sharp work, some shortcuts. Like every actuary, you’ll spend years learning which numbers to trust, and your next exam is in six weeks.',
+        hi: 'कुछ बढ़िया काम, कुछ शॉर्टकट। हर एक्चुअरी की तरह आप सालों तक सीखेंगी कि किन आँकड़ों पर भरोसा करें, और आपकी अगली परीक्षा छह हफ़्ते बाद है।'
+      }
+    }
+  ],
+
+  report: {
+    pathShort: { en: 'Class 11–12 with Maths → ACET → degree (Maths, Statistics, Economics, Commerce or Engineering) + actuarial exams → actuarial analyst → Fellow actuary', hi: 'कक्षा 11–12 में गणित → ACET → डिग्री (गणित, सांख्यिकी, अर्थशास्त्र, कॉमर्स या इंजीनियरिंग) + एक्चुअरियल परीक्षाएँ → एक्चुअरियल एनालिस्ट → फ़ेलो एक्चुअरी' },
+    salary: [
+      {
+        level: { en: 'Actuarial analyst (a few exams passed)', hi: 'एक्चुअरियल एनालिस्ट (कुछ परीक्षाएँ पास)' },
+        range: { en: '₹4–7 lakh / year', hi: '₹4–7 लाख / साल' },
+        note: { en: 'Pay usually rises with every exam you pass. Some employers pay more.', hi: 'हर पास परीक्षा के साथ आमतौर पर वेतन बढ़ता है। कुछ कंपनियाँ ज़्यादा देती हैं।' },
+        check: 'varies'
+      },
+      {
+        level: { en: 'Part-qualified, several years in', hi: 'आंशिक योग्य, कई साल का अनुभव' },
+        range: { en: '₹10–20 lakh / year', hi: '₹10–20 लाख / साल' },
+        note: { en: 'Few public surveys. Depends on exams passed, employer and city.', hi: 'सार्वजनिक सर्वे कम हैं। पास परीक्षाओं, कंपनी और शहर पर निर्भर।' },
+        check: 'unsure'
+      },
+      {
+        level: { en: 'Fellow actuary (fully qualified)', hi: 'फ़ेलो एक्चुअरी (पूरी तरह योग्य)' },
+        range: { en: '₹20–30 lakh+ / year', hi: '₹20–30 लाख+ / साल' },
+        note: { en: 'Often 5–10 years after starting. Senior and appointed actuaries can earn much more.', hi: 'अक्सर शुरुआत के 5–10 साल बाद। वरिष्ठ और अपॉइंटेड एक्चुअरी इससे कहीं ज़्यादा कमा सकते हैं।' },
+        check: 'varies'
+      }
+    ],
+    roadmap: [
+      {
+        when: { en: 'Now · Class 10', hi: 'अभी · कक्षा 10' },
+        title: { en: 'Choose Maths for Class 11–12', hi: 'कक्षा 11–12 में गणित चुनें' },
+        text: { en: 'Actuarial exams are built on probability, statistics and calculus. Commerce with Maths or PCM both work.', hi: 'एक्चुअरियल परीक्षाएँ प्रायिकता, सांख्यिकी और कैलकुलस पर टिकी हैं। गणित के साथ कॉमर्स या PCM, दोनों चलेंगे।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'Class 12', hi: 'कक्षा 12' },
+        title: { en: 'Take the ACET', hi: 'ACET दें' },
+        text: { en: 'The Actuarial Common Entrance Test of the Institute of Actuaries of India (IAI). You can register once you have appeared for Class 12. It covers maths, statistics, data interpretation, English and logical reasoning.', hi: 'इंस्टिट्यूट ऑफ़ एक्चुअरीज़ ऑफ़ इंडिया (IAI) का एक्चुअरियल कॉमन एंट्रेंस टेस्ट। कक्षा 12 की परीक्षा देने के बाद आप पंजीकरण कर सकते हैं। इसमें गणित, सांख्यिकी, डेटा विश्लेषण, अंग्रेज़ी और तार्किक सोच के सवाल होते हैं।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'College · 3–4 years', hi: 'कॉलेज · 3–4 साल' },
+        title: { en: 'Study and sit exams together', hi: 'पढ़ाई और परीक्षाएँ साथ-साथ' },
+        text: { en: 'Do a degree in Maths, Statistics, Economics, Commerce or Engineering, and start the IAI exams alongside. Some universities offer actuarial science degrees.', hi: 'गणित, सांख्यिकी, अर्थशास्त्र, कॉमर्स या इंजीनियरिंग में डिग्री करें, और साथ में IAI की परीक्षाएँ शुरू करें। कुछ विश्वविद्यालय एक्चुअरियल साइंस की डिग्री भी देते हैं।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'First job', hi: 'पहली नौकरी' },
+        title: { en: 'Join as an actuarial analyst', hi: 'एक्चुअरियल एनालिस्ट बनें' },
+        text: { en: 'Life, health and general insurers, reinsurers, pension funds and consulting firms hire analysts, often after a few exams. Most jobs are in big cities such as Mumbai, Pune, Gurugram, Bengaluru and Hyderabad.', hi: 'लाइफ़, हेल्थ और जनरल इंश्योरेंस कंपनियाँ, रीइंश्योरर, पेंशन फ़ंड और कंसल्टिंग फ़र्म एनालिस्ट रखती हैं, अक्सर कुछ परीक्षाएँ पास होने के बाद। ज़्यादातर नौकरियाँ मुंबई, पुणे, गुरुग्राम, बेंगलुरु और हैदराबाद जैसे बड़े शहरों में हैं।' },
+        check: 'varies'
+      },
+      {
+        when: { en: 'While working', hi: 'नौकरी के साथ' },
+        title: { en: 'Pass all 13 IAI subjects', hi: 'IAI के सभी 13 विषय पास करें' },
+        text: { en: 'First core subjects such as statistics, finance and economics, then practice and specialist papers. Fellowship also needs the India Fellowship Seminar and at least 3 years of actuarial work. Many people take 5–10 years.', hi: 'पहले सांख्यिकी, वित्त और अर्थशास्त्र जैसे मूल विषय, फिर प्रैक्टिस और विशेषज्ञ पेपर। फ़ेलोशिप के लिए इंडिया फ़ेलोशिप सेमिनार और कम से कम 3 साल का एक्चुअरियल काम भी ज़रूरी है। कई लोगों को 5–10 साल लगते हैं।' },
+        check: 'varies'
+      },
+      {
+        when: { en: 'Top of the ladder', hi: 'सीढ़ी का शिखर' },
+        title: { en: 'Become a Fellow (FIAI)', hi: 'फ़ेलो (FIAI) बनें' },
+        text: { en: 'Fellows sign off key numbers. An insurer’s Appointed Actuary, who reports to its board and to the regulator, must be a Fellow.', hi: 'फ़ेलो अहम आँकड़ों पर अंतिम मुहर लगाते हैं। बीमा कंपनी का अपॉइंटेड एक्चुअरी, जो बोर्ड और नियामक को जवाब देता है, फ़ेलो होना चाहिए।' },
+        check: 'ok'
+      }
+    ],
+    good: [
+      { en: 'You can start the professional exams right after Class 12, while you study.', hi: 'आप कक्षा 12 के तुरंत बाद, पढ़ाई के साथ-साथ, पेशेवर परीक्षाएँ शुरू कर सकते हैं।' },
+      { en: 'It’s a small profession, so qualified actuaries stand out and are well paid.', hi: 'यह छोटा पेशा है, इसलिए योग्य एक्चुअरी अलग दिखते हैं और अच्छा कमाते हैं।' },
+      { en: 'Your work decides whether insurance for farmers, families and patients is fair and can pay.', hi: 'आपका काम तय करता है कि किसानों, परिवारों और मरीज़ों का बीमा न्यायसंगत हो और भुगतान कर सके।' }
+    ],
+    hard: [
+      { en: 'The exams are tough and take years; failing a paper and retaking it is normal.', hi: 'परीक्षाएँ कठिन हैं और सालों लगते हैं; किसी पेपर में फ़ेल होकर दोबारा देना आम बात है।' },
+      { en: 'Lots of screen time with spreadsheets and code such as Excel, R or Python.', hi: 'स्प्रेडशीट और Excel, R या Python जैसे कोड के साथ स्क्रीन पर लंबा समय।' },
+      { en: 'Few jobs outside big cities.', hi: 'बड़े शहरों के बाहर नौकरियाँ कम।' }
+    ],
+    startNow: [
+      { en: 'Find your district’s monsoon rainfall for the last 10 years on the India Meteorological Department (IMD) website. How many years were below normal?', hi: 'भारतीय मौसम विज्ञान विभाग (IMD) की वेबसाइट पर अपने ज़िले की पिछले 10 साल की मानसूनी बारिश देखें। कितने साल सामान्य से कम रहे?' },
+      { en: 'Look up the ACET syllabus and mock test on actuariesindia.org.', hi: 'actuariesindia.org पर ACET का पाठ्यक्रम और मॉक टेस्ट देखें।' },
+      { en: 'Ask an adult at home what insurance the family has. Work out what it costs per day, and what it would pay.', hi: 'घर के किसी बड़े से पूछें कि परिवार के पास कौन-सा बीमा है। हिसाब लगाएँ कि रोज़ का कितना पड़ता है, और वह कितना देगा।' }
+    ],
+    related: ['forensic-accountant', 'chip-designer'],
+    alsoTry: [
+      { en: 'Data scientist', hi: 'डेटा साइंटिस्ट' },
+      { en: 'Risk analyst at a bank', hi: 'बैंक में रिस्क एनालिस्ट' },
+      { en: 'Statistician (Indian Statistical Service)', hi: 'सांख्यिकीविद (भारतीय सांख्यिकी सेवा)' },
+      { en: 'Agricultural economist', hi: 'कृषि अर्थशास्त्री' }
+    ],
+    sources: [
+      { label: { en: 'IAI: About ACET (who can take it, what it tests)', hi: 'IAI: ACET के बारे में (कौन दे सकता है, क्या पूछा जाता है)' }, url: 'https://actuariesindia.org/about-acet', check: 'ok' },
+      { label: { en: 'IAI: ACET December 2026 registration announcement', hi: 'IAI: ACET दिसंबर 2026 पंजीकरण सूचना' }, url: 'https://actuariesindia.org/sites/default/files/2026-07/Registration%20Announcement_ACET%20December%202026.pdf', check: 'ok' },
+      { label: { en: 'IAI: actuarial credentials (13 subjects, seminar, 3 years’ experience)', hi: 'IAI: एक्चुअरियल योग्यताएँ (13 विषय, सेमिनार, 3 साल का अनुभव)' }, url: 'https://actuariesindia.org/actuarial-credentials', check: 'ok' },
+      { label: { en: 'IRDAI Appointed Actuary Regulations, 2022 (summary)', hi: 'IRDAI अपॉइंटेड एक्चुअरी विनियम, 2022 (सारांश)' }, url: 'https://taxguru.in/corporate-law/irdai-appointed-actuary-regulations-2022.html', check: 'ok' },
+      { label: { en: 'Weather-based crop insurance prospectus (perils covered, term sheets)', hi: 'मौसम-आधारित फ़सल बीमा विवरणिका (कवर होने वाले जोखिम, टर्म शीट)' }, url: 'https://www.iffcotokio.co.in/content/dam/iffcotokio/prospectus/other-insurance/restructured-weather-based-crop-insurance-scheme.pdf', check: 'ok' },
+      { label: { en: 'PMFBY: the national crop insurance portal', hi: 'PMFBY: राष्ट्रीय फ़सल बीमा पोर्टल' }, url: 'https://pmfby.gov.in/', check: 'ok' },
+      { label: { en: 'Actuary salary ranges in India (education site)', hi: 'भारत में एक्चुअरी वेतन दायरे (शिक्षा वेबसाइट)' }, url: 'https://www.jaroeducation.com/blog/actuary-salary-in-india', check: 'varies' },
+      { label: { en: 'AmbitionBox: actuarial analyst salaries', hi: 'AmbitionBox: एक्चुअरियल एनालिस्ट वेतन' }, url: 'https://ambitionbox.com/profile/actuarial-analyst-salary', check: 'varies' }
+    ]
+  }
+});
+
+</script>
+<script>
+/* Air Traffic Controller. Researched and fact-checked 2026-12-09. Story, airlines and people are fictional (no real flight is described).
+   Recruitment follows Airports Authority of India (AAI) Junior Executive (ATC) notifications; duty rules follow DGCA and a 2025 parliamentary report. */
+EkDin.add({
+  id: 'air-traffic-controller',
+  theme: '#2f55c8',
+  scene: 'tower',
+  cardHour: 18.6,
+  title: { en: 'Air Traffic Controller', hi: 'एयर ट्रैफ़िक कंट्रोलर' },
+  hook: { en: 'Storms over central India, 28 planes on your screen and a pilot who has just said “Mayday”.', hi: 'मध्य भारत पर तूफ़ान, आपकी स्क्रीन पर 28 विमान और एक पायलट जिसने अभी-अभी “मेडे” कहा है।' },
+  persona: { en: 'You are Arjun Meshram, 27, an air traffic controller at the Area Control Centre in Nagpur. From a dim room full of radar screens, you guide planes crossing the middle of India.', hi: 'आप हैं अर्जुन मेश्राम, 27 साल, नागपुर के एरिया कंट्रोल सेंटर में एयर ट्रैफ़िक कंट्रोलर। रडार स्क्रीनों से भरे एक धीमी रोशनी वाले कमरे से आप भारत के बीचोंबीच से गुज़रते विमानों को राह दिखाते हैं।' },
+  streams: ['pcm'],
+  facts: {
+    stream: { en: 'Science with Physics & Maths (PCM)', hi: 'विज्ञान, भौतिकी और गणित (PCM)' },
+    exam: { en: 'AAI Junior Executive (ATC) online exam', hi: 'AAI जूनियर एग्ज़ीक्यूटिव (ATC) ऑनलाइन परीक्षा' },
+    years: { en: '3–4 yr degree, then paid training', hi: '3–4 साल की डिग्री, फिर वेतन सहित ट्रेनिंग' },
+    start: { en: '₹40,000 basic + allowances / month', hi: '₹40,000 मूल वेतन + भत्ते / माह' }
+  },
+  stats: [
+    { id: 'safety', icon: 'radar', label: { en: 'Safe separation', hi: 'सुरक्षित दूरी' } },
+    { id: 'flow', icon: 'plane', label: { en: 'Traffic flow', hi: 'ट्रैफ़िक का बहाव' } },
+    { id: 'calm', icon: 'chat', label: { en: 'Clear radio', hi: 'साफ़ रेडियो' } }
+  ],
+  start: 'intro',
+  nodes: {
+    intro: {
+      type: 'scene', time: '16:40',
+      place: { en: 'Area Control Centre, Nagpur', hi: 'एरिया कंट्रोल सेंटर, नागपुर' },
+      text: {
+        en: 'You plug your headset into the console and take over the sector from Priya. The briefing: a line of thunderstorms is building across central India. On your screen, 28 aircraft are crossing at around 35,000 feet: Delhi to Chennai, Mumbai to Kolkata, and flights from abroad passing over. Everything you say on the radio is recorded.',
+        hi: 'आप कंसोल में हेडसेट लगाते हैं और प्रिया से सेक्टर सँभालते हैं। ब्रीफ़िंग: मध्य भारत के ऊपर गरज वाले बादलों की एक कतार बन रही है। आपकी स्क्रीन पर 28 विमान लगभग 35,000 फ़ुट पर गुज़र रहे हैं: दिल्ली से चेन्नई, मुंबई से कोलकाता, और ऊपर से गुज़रती विदेशी उड़ानें। रेडियो पर आपकी कही हर बात रिकॉर्ड होती है।'
+      },
+      next: 'a'
+    },
+
+    a: {
+      type: 'choice', time: '17:05',
+      place: { en: 'Radar console, upper sector', hi: 'रडार कंसोल, ऊपरी सेक्टर' },
+      text: {
+        en: 'Storm cells are blooming on the weather radar. Within one minute, three pilots call: “Saarang 211, request 20 miles left of track due weather.” “Neelam 702, same request.” “Tarang 455, request deviation left.” If all three turn left at once, their paths will cross.',
+        hi: 'मौसम रडार पर तूफ़ानी बादल फैल रहे हैं। एक ही मिनट में तीन पायलट पुकारते हैं: “सारंग 211, मौसम के कारण रास्ते से 20 मील बाईं ओर जाने की अनुमति चाहिए।” “नीलम 702, वही अनुरोध।” “तरंग 455, बाईं ओर हटने की अनुमति।” अगर तीनों एक साथ बाईं ओर मुड़े, तो उनके रास्ते आपस में कटेंगे।'
+      },
+      choices: [
+        {
+          label: { en: 'Handle them one at a time: check the screen, then give each a clear heading or height that keeps it apart from the others.', hi: 'एक-एक करके सँभालो: स्क्रीन देखो, फिर हर विमान को साफ़ दिशा या ऊँचाई दो जो उसे बाक़ियों से दूर रखे।' },
+          fx: { safety: 1, flow: 1, calm: 1 }, pro: true,
+          out: {
+            en: 'Ninety tense seconds. “Saarang 211, deviation approved, report clear of weather.” One by one, the three planes slide around the storm, well apart.',
+            hi: 'नब्बे तनाव भरे सेकंड। “सारंग 211, हटने की अनुमति है, मौसम से निकलकर बताएँ।” एक-एक करके तीनों विमान तूफ़ान के किनारे से, एक-दूसरे से दूर, निकल जाते हैं।'
+          },
+          real: {
+            en: 'Pilots decide how to avoid dangerous weather, and controllers keep planes apart while they do it. Short, clear instructions to one aircraft at a time avoid confusion on a busy frequency.',
+            hi: 'ख़तरनाक मौसम से कैसे बचना है, यह पायलट तय करते हैं, और कंट्रोलर इस दौरान विमानों को दूर रखते हैं। व्यस्त फ़्रीक्वेंसी पर एक बार में एक विमान को छोटे, साफ़ निर्देश उलझन से बचाते हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: '“All stations: deviations approved as requested.” It’s faster.', hi: '“सभी विमान: अनुरोध के अनुसार हटने की अनुमति है।” यह तेज़ है।' },
+          fx: { flow: 1, safety: -2 }, set: 'rush',
+          out: {
+            en: 'The radio goes quiet. Then a warning flashes on your screen: two of them are now heading for each other at the same height.',
+            hi: 'रेडियो शांत हो जाता है। फिर आपकी स्क्रीन पर चेतावनी चमकती है: उनमें से दो अब एक ही ऊँचाई पर एक-दूसरे की ओर बढ़ रहे हैं।'
+          },
+          real: {
+            en: 'A blanket approval saves seconds but can put planes on crossing paths. Radar systems have conflict alerts, but they are a last safety net, not a plan.',
+            hi: 'सबको एक साथ अनुमति देने से कुछ सेकंड बचते हैं, पर विमान आपस में कटते रास्तों पर आ सकते हैं। रडार सिस्टम में टकराव की चेतावनी होती है, पर वह आख़िरी सुरक्षा जाल है, योजना नहीं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Refuse every deviation until the storm passes.', hi: 'तूफ़ान गुज़रने तक हर अनुरोध ठुकरा दो।' },
+          fx: { flow: -2, calm: -1 },
+          out: {
+            en: '“Neelam 702, unable. Deviating left due weather.” Pilots may do this when safety demands it. Now you are reacting instead of planning, and the queue behind them slows down.',
+            hi: '“नीलम 702, संभव नहीं। मौसम के कारण बाईं ओर हट रहे हैं।” सुरक्षा के लिए ज़रूरी हो तो पायलट ऐसा कर सकते हैं। अब आप योजना बनाने की जगह सिर्फ़ प्रतिक्रिया दे रहे हैं, और पीछे की कतार धीमी हो जाती है।'
+          },
+          real: {
+            en: 'Under international rules, the pilot in command is responsible for the safety of the flight and can depart from a clearance in an emergency. Refusing everything doesn’t remove the storm; it removes your control of the picture.',
+            hi: 'अंतरराष्ट्रीय नियमों के तहत उड़ान की सुरक्षा की ज़िम्मेदारी कैप्टन की होती है, और आपात स्थिति में वे निर्देश से हट सकते हैं। सब कुछ ठुकराने से तूफ़ान नहीं हटता; बस हालात पर आपका नियंत्रण हट जाता है।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'task'
+    },
+
+    task: {
+      type: 'task', widget: 'radar', time: '17:20',
+      place: { en: 'Radar console, upper sector', hi: 'रडार कंसोल, ऊपरी सेक्टर' },
+      text: {
+        en: 'Conflict alert! Two aircraft are heading for the same point at the same flight level. Read the labels on the radar, then pick one instruction.',
+        hi: 'टकराव की चेतावनी! दो विमान एक ही फ़्लाइट लेवल पर एक ही बिंदु की ओर बढ़ रहे हैं। रडार पर लेबल पढ़िए, फिर एक निर्देश चुनिए।'
+      },
+      data: {
+        q: { en: 'Which instruction keeps every plane safely apart?', hi: 'कौन-सा निर्देश हर विमान को सुरक्षित दूरी पर रखेगा?' },
+        planes: [
+          { cs: 'SRG211', fl: 350, from: [40, 190], to: [300, 190] },
+          { cs: 'TRG455', fl: 350, from: [190, 330], to: [190, 50] },
+          { cs: 'NLM702', fl: 360, from: [320, 230], to: [60, 170] }
+        ],
+        options: [
+          {
+            label: { en: 'Saarang 211 (SRG211), climb to flight level 360.', hi: 'सारंग 211 (SRG211), फ़्लाइट लेवल 360 पर चढ़ें।' },
+            act: { p: 0, fl: 360 },
+            why: { en: 'FL360 is not free: Neelam 702 is already there, on a path that crosses Saarang’s.', hi: 'FL360 ख़ाली नहीं है: नीलम 702 पहले से वहाँ है, ऐसे रास्ते पर जो सारंग के रास्ते को काटता है।' }
+          },
+          {
+            label: { en: 'Tarang 455 (TRG455), descend to flight level 340.', hi: 'तरंग 455 (TRG455), फ़्लाइट लेवल 340 पर उतरें।' },
+            act: { p: 1, fl: 340 }, right: true,
+            why: { en: 'FL340 is empty, and a 1,000 ft descent takes about a minute, long before the two paths cross.', hi: 'FL340 ख़ाली है, और 1,000 फ़ुट उतरने में लगभग एक मिनट लगता है, रास्ते कटने से काफ़ी पहले।' }
+          },
+          {
+            label: { en: 'Saarang 211 (SRG211), reduce speed slightly.', hi: 'सारंग 211 (SRG211), रफ़्तार थोड़ी कम करें।' },
+            act: { p: 0, spd: 0.97 },
+            why: { en: 'A small speed change takes many minutes to make a difference. With the crossing only minutes away, they would still meet too close.', hi: 'रफ़्तार में छोटा बदलाव असर दिखाने में कई मिनट लेता है। रास्ता कुछ ही मिनट में कटने वाला है, इसलिए वे फिर भी बहुत क़रीब आ जाएँगे।' }
+          }
+        ]
+      },
+      fx: { win: { safety: 2 }, lose: { safety: -2 } },
+      real: {
+        en: 'Controllers keep planes at least 1,000 feet apart in height, or a set distance apart on radar, often 5 nautical miles. Changing an aircraft’s level is often the quickest fix, but only to a level that is free.',
+        hi: 'कंट्रोलर विमानों के बीच ऊँचाई में कम से कम 1,000 फ़ुट, या रडार पर तय दूरी, अक्सर 5 नॉटिकल मील, रखते हैं। विमान का लेवल बदलना अक्सर सबसे तेज़ उपाय है, पर सिर्फ़ उस लेवल पर जो ख़ाली हो।'
+      },
+      check: 'ok',
+      next: [{ if: 'rush', go: 'b2' }, { go: 'b1' }]
+    },
+
+    b1: {
+      type: 'choice', time: '18:10',
+      place: { en: 'Radar console, upper sector', hi: 'रडार कंसोल, ऊपरी सेक्टर' },
+      text: {
+        en: '“MAYDAY, MAYDAY, MAYDAY. Tarang 455, we’ve lost cabin pressure, starting emergency descent.” The pilot’s voice is muffled by an oxygen mask. Below Tarang 455, two other aircraft are cruising.',
+        hi: '“मेडे, मेडे, मेडे। तरंग 455, केबिन का दबाव ख़त्म हो गया है, आपात उतराई शुरू कर रहे हैं।” ऑक्सीजन मास्क के कारण पायलट की आवाज़ दबी हुई है। तरंग 455 के नीचे दो और विमान उड़ रहे हैं।'
+      },
+      choices: [
+        {
+          label: { en: 'Acknowledge, clear the airspace below it, and let the crew fly. Ask only what you need, when they can answer.', hi: 'पुकार स्वीकार करो, उसके नीचे का आसमान ख़ाली कराओ, और क्रू को उड़ाने दो। सिर्फ़ ज़रूरी सवाल पूछो, जब वे जवाब दे सकें।' },
+          fx: { safety: 2, calm: 1 }, pro: true,
+          out: {
+            en: '“Tarang 455, Nagpur, roger Mayday. Descend at your discretion, airspace below is clear.” You turn two aircraft out of the way and set up a landing at Nagpur. Twenty minutes later Tarang 455 is on the ground, everyone safe.',
+            hi: '“तरंग 455, नागपुर, मेडे समझ गए। अपनी सुविधा से उतरें, नीचे का आसमान ख़ाली है।” आप दो विमानों को रास्ते से हटाते हैं और नागपुर में उतरने की तैयारी करवाते हैं। बीस मिनट बाद तरंग 455 ज़मीन पर है, सब सुरक्षित।'
+          },
+          real: {
+            en: 'Controllers train for emergencies with routines such as ASSIST: Acknowledge, Separate, Silence, Inform, Support, Time. After losing cabin pressure, crews put on oxygen masks and descend quickly to about 10,000 feet, where people can breathe normally.',
+            hi: 'कंट्रोलर आपात स्थिति के लिए ASSIST जैसे तरीक़ों से प्रशिक्षित होते हैं: स्वीकार करो, दूरी बनाओ, बाक़ी रेडियो शांत कराओ, सूचना दो, मदद करो, समय दो। केबिन का दबाव जाने पर क्रू ऑक्सीजन मास्क लगाकर तेज़ी से लगभग 10,000 फ़ुट तक उतरता है, जहाँ लोग सामान्य साँस ले सकें।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Ask for full details first: people on board, fuel, the problem, their plans.', hi: 'पहले पूरी जानकारी माँगो: विमान में कितने लोग, ईंधन, समस्या, उनकी योजना।' },
+          fx: { calm: -2, safety: -1 },
+          out: {
+            en: 'Silence. The crew, in oxygen masks and in a steep descent, is too busy to answer. Precious seconds pass before you clear the levels below them.',
+            hi: 'सन्नाटा। ऑक्सीजन मास्क पहने, तेज़ उतराई में लगा क्रू जवाब देने में बहुत व्यस्त है। उनके नीचे के लेवल ख़ाली कराने से पहले क़ीमती सेकंड निकल जाते हैं।'
+          },
+          real: {
+            en: 'Pilots follow “aviate, navigate, communicate”: flying comes first. In the first minutes of an emergency, a good controller asks for little and gives what helps.',
+            hi: 'पायलट “उड़ाओ, राह पकड़ो, फिर बात करो” के क्रम पर चलते हैं: पहले उड़ान। आपात स्थिति के पहले मिनटों में अच्छा कंट्रोलर कम पूछता है और वह देता है जो मदद करे।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Tell them to switch to the lower sector’s frequency, since they are leaving your levels.', hi: 'उनसे कहो कि नीचे वाले सेक्टर की फ़्रीक्वेंसी पर जाएँ, क्योंकि वे आपके लेवल छोड़ रहे हैं।' },
+          fx: { safety: -2, flow: -1 },
+          out: {
+            en: 'The crew has to retune their radio in the middle of an emergency. The next controller wasn’t warned, and for 40 seconds nobody is clearing their path.',
+            hi: 'क्रू को आपात स्थिति के बीच रेडियो बदलना पड़ता है। अगले कंट्रोलर को पहले से नहीं बताया गया था, और 40 सेकंड तक कोई उनका रास्ता ख़ाली नहीं करा रहा।'
+          },
+          real: {
+            en: 'Controllers usually avoid making an aircraft in an emergency change frequency. They keep it and coordinate with the next sector by phone line instead.',
+            hi: 'कंट्रोलर आमतौर पर आपात स्थिति वाले विमान से फ़्रीक्वेंसी नहीं बदलवाते। वे उसे अपने पास रखते हैं और अगले सेक्टर से फ़ोन लाइन पर तालमेल करते हैं।'
+          },
+          check: 'varies'
+        }
+      ],
+      next: 'c'
+    },
+
+    b2: {
+      type: 'choice', time: '18:10',
+      place: { en: 'Supervisor’s desk', hi: 'सुपरवाइज़र की डेस्क' },
+      text: {
+        en: 'The conflict is behind you, but for a few seconds two planes were closer than the minimum. No one was hurt, and no pilot complained. Your supervisor, Mrs. Deshpande, walks over: “The system logged an alert on your sector. What happened?”',
+        hi: 'टकराव टल गया, पर कुछ सेकंड के लिए दो विमान न्यूनतम दूरी से ज़्यादा क़रीब थे। कोई घायल नहीं हुआ, किसी पायलट ने शिकायत नहीं की। आपकी सुपरवाइज़र, श्रीमती देशपांडे, पास आती हैं: “सिस्टम ने तुम्हारे सेक्टर पर एक अलर्ट दर्ज किया है। क्या हुआ था?”'
+      },
+      choices: [
+        {
+          label: { en: 'Tell her exactly what happened and file the occurrence report.', hi: 'उन्हें सब कुछ सच-सच बताओ और घटना की रिपोर्ट दर्ज करो।' },
+          fx: { safety: 2, calm: 1 }, pro: true,
+          out: {
+            en: 'She nods. “Thank you. We’ll review how storm deviations are handled across the whole shift.” Your report becomes a training case for new controllers.',
+            hi: 'वे सिर हिलाती हैं। “धन्यवाद। हम देखेंगे कि पूरी शिफ़्ट में तूफ़ान से हटने के अनुरोध कैसे सँभाले जाते हैं।” आपकी रिपोर्ट नए कंट्रोलरों के प्रशिक्षण का उदाहरण बनती है।'
+          },
+          real: {
+            en: 'Aviation safety depends on reporting mistakes. International safety rules require countries to run reporting systems, and a “just culture” aims to learn from honest errors rather than punish them. How well this works differs between organisations.',
+            hi: 'विमानन की सुरक्षा ग़लतियों की रिपोर्ट पर टिकी है। अंतरराष्ट्रीय सुरक्षा नियम देशों से रिपोर्टिंग सिस्टम चलाने को कहते हैं, और “जस्ट कल्चर” का लक्ष्य ईमानदार ग़लतियों से सीखना है, सज़ा देना नहीं। यह कितना अच्छा चलता है, यह संस्था पर निर्भर है।'
+          },
+          check: 'varies'
+        },
+        {
+          label: { en: 'Say it was a radar glitch.', hi: 'कह दो कि रडार में गड़बड़ी थी।' },
+          fx: { safety: -2, calm: -2 },
+          out: {
+            en: 'The recorded radio calls and the radar replay tell the real story in ten minutes. Now it isn’t just a mistake. It’s dishonesty.',
+            hi: 'रिकॉर्ड की गई रेडियो बातचीत और रडार रीप्ले दस मिनट में असली कहानी बता देते हैं। अब यह सिर्फ़ ग़लती नहीं, बेईमानी है।'
+          },
+          real: {
+            en: 'Radar data and radio calls are recorded and can be replayed. Hiding a safety event is treated far more seriously than the event itself.',
+            hi: 'रडार डेटा और रेडियो बातचीत रिकॉर्ड होती है और दोबारा चलाई जा सकती है। सुरक्षा घटना छिपाना उस घटना से कहीं ज़्यादा गंभीर माना जाता है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Say nothing more. It was only a few seconds.', hi: 'और कुछ मत कहो। बस कुछ सेकंड की बात थी।' },
+          fx: { safety: -1, calm: -1 },
+          out: {
+            en: 'The alert is investigated anyway. Your silence makes it take longer, and a week later the same kind of blanket approval causes a closer call on another shift.',
+            hi: 'अलर्ट की जाँच फिर भी होती है। आपकी चुप्पी से जाँच लंबी खिंचती है, और एक हफ़्ते बाद दूसरी शिफ़्ट में वैसी ही “सबको अनुमति” और भी नज़दीकी ख़तरा पैदा करती है।'
+          },
+          real: {
+            en: 'A loss of separation is a reportable event. Small events reported early help prevent big ones.',
+            hi: 'न्यूनतम दूरी टूटना रिपोर्ट करने लायक़ घटना है। जल्दी रिपोर्ट हुई छोटी घटनाएँ बड़ी घटनाओं को रोकने में मदद करती हैं।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'c'
+    },
+
+    c: {
+      type: 'choice', time: '21:30',
+      place: { en: 'Area Control Centre, break room', hi: 'एरिया कंट्रोल सेंटर, विश्राम कक्ष' },
+      text: {
+        en: 'Your relief controller calls: her bus has broken down and she’ll be 90 minutes late. Another 90 minutes on the console would take you past your duty-time limit, and your eyes are already burning. The supervisor asks: “Can you carry on?”',
+        hi: 'आपकी जगह लेने वाली कंट्रोलर का फ़ोन आता है: उनकी बस ख़राब हो गई है और वे 90 मिनट देर से आएँगी। कंसोल पर 90 मिनट और बैठना आपको ड्यूटी-समय की सीमा से आगे ले जाएगा, और आँखें पहले से जल रही हैं। सुपरवाइज़र पूछती हैं: “क्या तुम जारी रख सकते हो?”'
+      },
+      choices: [
+        {
+          label: { en: 'Say honestly that you’re too tired to work safely, and help find another way, such as merging two quiet sectors or calling a standby controller.', hi: 'ईमानदारी से कहो कि आप सुरक्षित काम करने के लिए बहुत थके हैं, और दूसरा रास्ता खोजने में मदद करो, जैसे दो शांत सेक्टर मिलाना या स्टैंडबाय कंट्रोलर बुलाना।' },
+          fx: { safety: 1, flow: 1 }, pro: true,
+          out: {
+            en: 'The supervisor merges two quiet sectors and calls in a standby controller. You hand over carefully: the traffic, the storm, everything unusual from the shift. Then you go home and sleep.',
+            hi: 'सुपरवाइज़र दो शांत सेक्टर मिला देती हैं और एक स्टैंडबाय कंट्रोलर बुलाती हैं। आप ध्यान से सब सौंपते हैं: ट्रैफ़िक, तूफ़ान, शिफ़्ट की हर असामान्य बात। फिर घर जाकर सो जाते हैं।'
+          },
+          real: {
+            en: 'India’s aviation regulator, DGCA, sets duty-time limits for air traffic controllers, and controllers must not work when fatigued. In 2025 a parliamentary committee warned that staff shortages were pushing controllers past these limits.',
+            hi: 'भारत का विमानन नियामक DGCA एयर ट्रैफ़िक कंट्रोलरों के लिए ड्यूटी-समय की सीमाएँ तय करता है, और थकान में कंट्रोलर काम नहीं कर सकते। 2025 में एक संसदीय समिति ने चेताया कि स्टाफ़ की कमी कंट्रोलरों को इन सीमाओं से आगे धकेल रही है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Push through. The sector needs you, and you don’t want to look weak.', hi: 'डटे रहो। सेक्टर को आपकी ज़रूरत है, और आप कमज़ोर नहीं दिखना चाहते।' },
+          fx: { safety: -2, calm: -1 },
+          out: {
+            en: 'At 22:40 you give a climb meant for one flight to another. The pilot reads it back, and you almost miss it. A sharp-eared colleague catches it just in time.',
+            hi: 'रात 10:40 बजे आप एक उड़ान के लिए दिया जाने वाला चढ़ने का निर्देश दूसरी को दे देते हैं। पायलट उसे दोहराता है, और आप लगभग चूक जाते हैं। तेज़ कान वाला एक साथी ठीक समय पर पकड़ लेता है।'
+          },
+          real: {
+            en: 'Fatigue slows reactions and makes controllers miss wrong read-backs. That is why duty-time limits exist.',
+            hi: 'थकान प्रतिक्रिया धीमी करती है और कंट्रोलर ग़लत दोहराए गए निर्देश चूक जाते हैं। इसीलिए ड्यूटी-समय की सीमाएँ हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Hand over to the trainee in the room and leave.', hi: 'कमरे में मौजूद ट्रेनी को काम सौंपकर चले जाओ।' },
+          fx: { flow: -1, calm: -1 },
+          out: {
+            en: 'The supervisor stops you: “He isn’t rated for this sector yet.” You end up staying, now stressed as well as tired, until she finds cover.',
+            hi: 'सुपरवाइज़र आपको रोकती हैं: “उसे अभी इस सेक्टर की रेटिंग नहीं मिली है।” आपको रुकना पड़ता है, अब थके होने के साथ तनाव में भी, जब तक वे कोई इंतज़ाम नहीं कर लेतीं।'
+          },
+          real: {
+            en: 'Controllers need a rating for each unit and position. Trainees control traffic only under a qualified instructor.',
+            hi: 'कंट्रोलर को हर यूनिट और पोज़ीशन के लिए रेटिंग चाहिए। ट्रेनी सिर्फ़ योग्य प्रशिक्षक की निगरानी में ट्रैफ़िक सँभालते हैं।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'end'
+    }
+  },
+
+  endings: [
+    {
+      id: 'close', mood: 'low', if: { stat: 'safety', lte: 3 },
+      title: { en: 'Too Close', hi: 'बहुत क़रीब' },
+      text: {
+        en: 'Every plane landed, but some of that was luck. In this job a good day is one where nothing exciting happens, and today you made things exciting.',
+        hi: 'हर विमान उतर गया, पर उसमें कुछ क़िस्मत का हाथ था। इस काम में अच्छा दिन वह है जिसमें कुछ रोमांचक न हो, और आज आपने चीज़ें रोमांचक बना दीं।'
+      }
+    },
+    {
+      id: 'holding', mood: 'low', if: { stat: 'flow', lte: 3 },
+      title: { en: 'Holding Pattern', hi: 'चक्कर लगाते विमान' },
+      text: {
+        en: 'Safe, but slow. Planes circled, fuel burned and the next sector got angry calls. A controller keeps traffic safe and moving.',
+        hi: 'सुरक्षित, पर धीमा। विमान चक्कर लगाते रहे, ईंधन जलता रहा और अगले सेक्टर को नाराज़ फ़ोन आए। कंट्रोलर ट्रैफ़िक को सुरक्षित भी रखता है और चलता भी।'
+      }
+    },
+    {
+      id: 'calm', mood: 'best', if: { stat: '*', gte: 21 },
+      title: { en: 'Calm Voice, Safe Skies', hi: 'शांत आवाज़, सुरक्षित आसमान' },
+      text: {
+        en: 'Storms, a conflict and a long shift, and every plane stayed safely apart. Thousands of passengers will never know your name, which is exactly how it should be.',
+        hi: 'तूफ़ान, टकराव का ख़तरा और लंबी शिफ़्ट, फिर भी हर विमान सुरक्षित दूरी पर रहा। हज़ारों यात्रियों को आपका नाम कभी पता नहीं चलेगा, और ठीक ऐसा ही होना चाहिए।'
+      }
+    },
+    {
+      id: 'shift', mood: 'mid',
+      title: { en: 'Long Shift', hi: 'लंबी शिफ़्ट' },
+      text: {
+        en: 'Some sharp calls, some close ones. Tomorrow you’ll be back on the headset, after a debrief and a few lessons from today.',
+        hi: 'कुछ तेज़ फ़ैसले, कुछ बाल-बाल बचे। कल आप फिर हेडसेट पर होंगे, एक डीब्रीफ़ और आज के कुछ सबक़ों के बाद।'
+      }
+    }
+  ],
+
+  report: {
+    pathShort: { en: 'Class 11–12 PCM → B.Sc (Physics & Maths) or B.E./B.Tech → AAI exam before age 27 → paid training → air traffic controller', hi: 'कक्षा 11–12 PCM → B.Sc (भौतिकी व गणित) या B.E./B.Tech → 27 साल से पहले AAI परीक्षा → वेतन सहित ट्रेनिंग → एयर ट्रैफ़िक कंट्रोलर' },
+    salary: [
+      {
+        level: { en: 'Junior Executive (ATC), first job', hi: 'जूनियर एग्ज़ीक्यूटिव (ATC), पहली नौकरी' },
+        range: { en: '₹40,000–1,40,000 basic pay scale', hi: '₹40,000–1,40,000 मूल वेतनमान' },
+        note: { en: 'Plus allowances. Total yearly cost-to-company is often quoted at about ₹12–13 lakh; check the latest notification.', hi: 'साथ में भत्ते। कुल सालाना CTC अक्सर लगभग ₹12–13 लाख बताया जाता है; ताज़ा अधिसूचना ज़रूर देखें।' },
+        check: 'varies'
+      },
+      {
+        level: { en: 'Manager (ATC), after promotions', hi: 'मैनेजर (ATC), पदोन्नति के बाद' },
+        range: { en: '₹60,000–1,80,000 basic pay scale', hi: '₹60,000–1,80,000 मूल वेतनमान' },
+        note: { en: 'Coaching sites quote a total of about ₹21 lakh a year at this level. How fast promotions come varies.', hi: 'कोचिंग वेबसाइटें इस स्तर पर कुल लगभग ₹21 लाख सालाना बताती हैं। पदोन्नति की रफ़्तार अलग-अलग है।' },
+        check: 'varies'
+      },
+      {
+        level: { en: 'Senior controller or general manager', hi: 'वरिष्ठ कंट्रोलर या जनरल मैनेजर' },
+        range: { en: '₹30 lakh+ / year (estimate)', hi: '₹30 लाख+ / साल (अनुमान)' },
+        note: { en: 'Higher pay grades come with seniority. We found no reliable public figures.', hi: 'वरिष्ठता के साथ ऊँचे वेतनमान मिलते हैं। हमें भरोसेमंद सार्वजनिक आँकड़े नहीं मिले।' },
+        check: 'unsure'
+      }
+    ],
+    roadmap: [
+      {
+        when: { en: 'Now · Class 10', hi: 'अभी · कक्षा 10' },
+        title: { en: 'Choose PCM', hi: 'PCM चुनें' },
+        text: { en: 'The AAI exam needs a degree with Physics and Maths, so take PCM in Class 11–12.', hi: 'AAI परीक्षा के लिए भौतिकी और गणित वाली डिग्री चाहिए, इसलिए कक्षा 11–12 में PCM लें।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'College · 3–4 years', hi: 'कॉलेज · 3–4 साल' },
+        title: { en: 'B.Sc or B.Tech', hi: 'B.Sc या B.Tech' },
+        text: { en: 'A full-time, regular B.Sc with Physics and Maths, or a B.E./B.Tech in any branch with Physics and Maths in the course.', hi: 'भौतिकी और गणित के साथ पूर्णकालिक, नियमित B.Sc, या किसी भी ब्रांच में B.E./B.Tech जिसके पाठ्यक्रम में भौतिकी और गणित हो।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'Alongside', hi: 'साथ-साथ' },
+        title: { en: 'Get confident in spoken English', hi: 'बोली जाने वाली अंग्रेज़ी में आत्मविश्वास' },
+        text: { en: 'Pilots and controllers talk in English. The selection includes a voice test of how clearly you speak.', hi: 'पायलट और कंट्रोलर अंग्रेज़ी में बात करते हैं। चयन में एक वॉइस टेस्ट होता है कि आप कितना साफ़ बोलते हैं।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'Before age 27', hi: '27 साल की उम्र से पहले' },
+        title: { en: 'Clear the AAI exam', hi: 'AAI परीक्षा पास करें' },
+        text: { en: 'Airports Authority of India recruits Junior Executives (ATC) through an online exam, then document checks, a voice test, a medical exam and a psychoactive substance test. The age limit of 27 is relaxed for SC, ST, OBC and PwD candidates.', hi: 'भारतीय विमानपत्तन प्राधिकरण (AAI) ऑनलाइन परीक्षा से जूनियर एग्ज़ीक्यूटिव (ATC) भर्ती करता है, फिर दस्तावेज़ जाँच, वॉइस टेस्ट, मेडिकल जाँच और नशीले पदार्थों की जाँच। 27 साल की उम्र सीमा में SC, ST, OBC और दिव्यांग उम्मीदवारों को छूट है।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'After selection', hi: 'चयन के बाद' },
+        title: { en: 'Paid training and ratings', hi: 'वेतन सहित ट्रेनिंग और रेटिंग' },
+        text: { en: 'Classroom and simulator training, then on-the-job training at a unit. You earn a rating for each position before you control traffic on your own.', hi: 'क्लासरूम और सिम्युलेटर ट्रेनिंग, फिर किसी यूनिट में काम पर ट्रेनिंग। अकेले ट्रैफ़िक सँभालने से पहले हर पोज़ीशन की रेटिंग लेनी होती है।' },
+        check: 'varies'
+      },
+      {
+        when: { en: 'Career', hi: 'करियर' },
+        title: { en: 'Tower, approach or area control', hi: 'टावर, अप्रोच या एरिया कंट्रोल' },
+        text: { en: 'Towers handle planes on and near the runway, approach units guide them in and out of the airport area, and area centres handle cruising flights. Shifts run day and night, all year.', hi: 'टावर रनवे पर और उसके पास के विमान सँभालते हैं, अप्रोच यूनिट हवाई अड्डे के आसपास आते-जाते विमान, और एरिया सेंटर ऊँचाई पर उड़ते विमान। शिफ़्ट दिन-रात, साल भर चलती है।' },
+        check: 'ok'
+      }
+    ],
+    good: [
+      { en: 'A government job with good pay and stability from day one.', hi: 'पहले दिन से अच्छे वेतन और स्थिरता वाली सरकारी नौकरी।' },
+      { en: 'Every shift matters: you keep thousands of people safe.', hi: 'हर शिफ़्ट मायने रखती है: आप हज़ारों लोगों को सुरक्षित रखते हैं।' },
+      { en: 'India’s air traffic is growing fast, and more controllers are needed.', hi: 'भारत में हवाई यातायात तेज़ी से बढ़ रहा है, और ज़्यादा कंट्रोलरों की ज़रूरत है।' }
+    ],
+    hard: [
+      { en: 'Night, weekend and festival shifts.', hi: 'रात, सप्ताहांत और त्योहारों पर शिफ़्ट।' },
+      { en: 'High pressure: one wrong word on the radio can matter.', hi: 'भारी दबाव: रेडियो पर एक ग़लत शब्द भी मायने रख सकता है।' },
+      { en: 'Regular medical checks; you must stay fit to stay on the console.', hi: 'नियमित मेडिकल जाँच; कंसोल पर बने रहने के लिए फ़िट रहना ज़रूरी है।' }
+    ],
+    startNow: [
+      { en: 'Learn the aviation alphabet (Alpha, Bravo, Charlie…) and spell your name with it.', hi: 'विमानन वर्णमाला (Alpha, Bravo, Charlie…) सीखें और उससे अपना नाम बोलकर देखें।' },
+      { en: 'Watch a free online flight-tracking map for 10 minutes. Find two planes at the same height and work out whether their paths cross.', hi: 'किसी मुफ़्त ऑनलाइन फ़्लाइट-ट्रैकिंग नक़्शे को 10 मिनट देखें। एक ही ऊँचाई पर दो विमान खोजें और पता करें कि क्या उनके रास्ते कटते हैं।' },
+      { en: 'Download a past AAI Junior Executive (ATC) paper and try the maths and physics questions.', hi: 'AAI जूनियर एग्ज़ीक्यूटिव (ATC) का पुराना पेपर डाउनलोड करें और गणित व भौतिकी के सवाल हल करें।' }
+    ],
+    related: ['drone-pilot', 'actuary'],
+    alsoTry: [
+      { en: 'Commercial pilot', hi: 'कमर्शियल पायलट' },
+      { en: 'Aeronautical communication officer (AAI)', hi: 'एयरोनॉटिकल कम्युनिकेशन ऑफ़िसर (AAI)' },
+      { en: 'Meteorologist (IMD)', hi: 'मौसम विज्ञानी (IMD)' },
+      { en: 'Airport operations manager', hi: 'एयरपोर्ट ऑपरेशंस मैनेजर' }
+    ],
+    sources: [
+      { label: { en: 'AAI Junior Executive (ATC) 2025 notification (copy)', hi: 'AAI जूनियर एग्ज़ीक्यूटिव (ATC) 2025 अधिसूचना (प्रति)' }, url: 'https://madeeasy.in/uploads/RecentJobs/aai-recruitment-2025-junior-executive.pdf', check: 'ok' },
+      { label: { en: 'AAI: careers and recruitment', hi: 'AAI: करियर और भर्ती' }, url: 'https://www.aai.aero/en/careers/recruitment', check: 'ok' },
+      { label: { en: 'News: AAI ATC 2025 recruitment, 309 posts', hi: 'ख़बर: AAI ATC 2025 भर्ती, 309 पद' }, url: 'https://www.freepressjournal.in/education/aai-atc-recruitment-2025-notification-out-for-309-junior-executive-apply-from-april-25', check: 'ok' },
+      { label: { en: 'Parliament panel on controller fatigue and duty limits (Aug 2025)', hi: 'कंट्रोलरों की थकान और ड्यूटी सीमाओं पर संसदीय समिति (अगस्त 2025)' }, url: 'https://www.theweek.in/wire-updates/business/2025/08/20/del83-par-panel-aviation-fatigue.html', check: 'ok' },
+      { label: { en: 'ICAO paper: fatigue management of air traffic controllers in India', hi: 'ICAO पेपर: भारत में एयर ट्रैफ़िक कंट्रोलरों की थकान का प्रबंधन' }, url: 'https://www.icao.int/sites/default/files/APAC/Meetings/2023/2023%20ATM%20SG%2011/4-Information%20Papers/IP15-Fatigue-Management-of-Air-Traffic-Controllers-in-India.pdf', check: 'ok' },
+      { label: { en: 'AAI Manager pay and total pay estimate (coaching site)', hi: 'AAI मैनेजर वेतन और कुल वेतन का अनुमान (कोचिंग वेबसाइट)' }, url: 'https://www.pw.live/ssc/exams/aai-manager-salary', check: 'varies' },
+      { label: { en: 'Junior Executive yearly pay estimate (coaching site)', hi: 'जूनियर एग्ज़ीक्यूटिव का सालाना वेतन अनुमान (कोचिंग वेबसाइट)' }, url: 'https://unacademy.com/content/sarkari-jobs/aai-recruitment-2022', check: 'varies' }
+    ]
+  }
+});
+
+</script>
+<script>
+/* Chip Design Engineer (VLSI design verification). Researched and fact-checked 2026-12-09. Story, company, chip and people are fictional.
+   Programmes follow MeitY's Chips to Startup (C2S) and the India Semiconductor Mission; pay ranges come from salary surveys that disagree. */
+EkDin.add({
+  id: 'chip-designer',
+  theme: '#527a00',
+  scene: 'chip',
+  cardHour: 14.5,
+  title: { en: 'Chip Design Engineer', hi: 'चिप डिज़ाइन इंजीनियर' },
+  hook: { en: 'Three days to tape-out. A chip for solar water pumps, 4,998 tests passing and 2 failing for no clear reason.', hi: 'टेप-आउट में तीन दिन। सोलर वॉटर पंप के लिए एक चिप, 4,998 टेस्ट पास और 2 बिना किसी साफ़ वजह के फ़ेल।' },
+  persona: { en: 'You are Farhan Ansari, 24, a design verification engineer at a chip design company in Bengaluru. You grew up in Bhagalpur, Bihar, and studied electronics at a government engineering college.', hi: 'आप हैं फ़रहान अंसारी, 24 साल, बेंगलुरु की एक चिप डिज़ाइन कंपनी में डिज़ाइन वेरिफ़िकेशन इंजीनियर। आप बिहार के भागलपुर में पले-बढ़े और एक सरकारी इंजीनियरिंग कॉलेज से इलेक्ट्रॉनिक्स पढ़ा।' },
+  streams: ['pcm'],
+  facts: {
+    stream: { en: 'Science with Physics & Maths (PCM)', hi: 'विज्ञान, भौतिकी और गणित (PCM)' },
+    exam: { en: 'JEE Main or state CET; GATE for M.Tech (optional)', hi: 'JEE Main या राज्य CET; M.Tech के लिए GATE (वैकल्पिक)' },
+    years: { en: '4-year B.Tech (+2-year M.Tech, optional)', hi: '4 साल B.Tech (+2 साल M.Tech, वैकल्पिक)' },
+    start: { en: '₹4–7 lakh / year (varies)', hi: '₹4–7 लाख / साल (अलग-अलग)' }
+  },
+  stats: [
+    { id: 'quality', icon: 'chip', label: { en: 'Bug-free chip', hi: 'बग-मुक्त चिप' } },
+    { id: 'team', icon: 'people', label: { en: 'Teamwork', hi: 'टीमवर्क' } },
+    { id: 'time', icon: 'clock', label: { en: 'On schedule', hi: 'समय पर काम' } }
+  ],
+  start: 'intro',
+  nodes: {
+    intro: {
+      type: 'scene', time: '09:30',
+      place: { en: 'Chip design office, Bengaluru', hi: 'चिप डिज़ाइन दफ़्तर, बेंगलुरु' },
+      text: {
+        en: 'Your team’s chip, code-named SURYA, will control the motors of solar water pumps on farms. In three days it goes for “tape-out”: the final design files are sent to a factory, called a fab, that prints the circuit onto silicon wafers. After that, every mistake is permanent. Your job is to prove the design works before then. Overnight, the computers ran 5,000 tests.',
+        hi: 'आपकी टीम की चिप, जिसका कोड नाम SURYA है, खेतों के सोलर वॉटर पंपों की मोटर चलाएगी। तीन दिन में उसका “टेप-आउट” है: डिज़ाइन की अंतिम फ़ाइलें एक फ़ैक्टरी, जिसे फ़ैब कहते हैं, भेजी जाएँगी जो सर्किट को सिलिकॉन वेफ़र पर छापती है। उसके बाद हर ग़लती स्थायी है। आपका काम उससे पहले साबित करना है कि डिज़ाइन सही काम करता है। रात भर कंप्यूटरों ने 5,000 टेस्ट चलाए।'
+      },
+      next: 'a'
+    },
+
+    a: {
+      type: 'choice', time: '10:15',
+      place: { en: 'Your desk', hi: 'आपकी डेस्क' },
+      text: {
+        en: 'Results: 4,998 passed, 2 failed. Your teammate Rahul leans over: “Those two fail randomly sometimes. Just rerun them, they’ll pass. We don’t have time.”',
+        hi: 'नतीजे: 4,998 पास, 2 फ़ेल। आपका साथी राहुल झुककर कहता है: “ये दोनों कभी-कभी यूँ ही फ़ेल हो जाते हैं। बस दोबारा चला दो, पास हो जाएँगे। हमारे पास समय नहीं है।”'
+      },
+      choices: [
+        {
+          label: { en: 'Rerun the two tests with the same random seed, so the failure repeats, and study the waveforms.', hi: 'दोनों टेस्ट उसी रैंडम सीड से दोबारा चलाओ, ताकि फ़ेल होना दोहराया जाए, और वेवफ़ॉर्म देखो।' },
+          fx: { quality: 2 }, pro: true,
+          out: {
+            en: 'With the same seed, both tests fail again, every single time. It isn’t random at all: one exact situation triggers it. Now you can hunt it down.',
+            hi: 'उसी सीड से दोनों टेस्ट फिर फ़ेल होते हैं, हर बार। यह बिल्कुल रैंडम नहीं: एक ख़ास स्थिति इसे पैदा करती है। अब आप इसे खोज सकते हैं।'
+          },
+          real: {
+            en: 'Verification tests feed a design millions of random inputs to find surprising bugs. Each run has a “seed” number, so engineers can repeat exactly the same test to reproduce a failure.',
+            hi: 'वेरिफ़िकेशन टेस्ट डिज़ाइन को लाखों रैंडम इनपुट देकर अनपेक्षित बग खोजते हैं। हर रन का एक “सीड” नंबर होता है, ताकि इंजीनियर बिल्कुल वही टेस्ट दोहराकर फ़ेलियर फिर से देख सकें।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Rerun them with new random inputs until they pass.', hi: 'नए रैंडम इनपुट से तब तक चलाओ जब तक पास न हो जाएँ।' },
+          fx: { quality: -2, time: 1 }, set: 'hidden',
+          out: {
+            en: 'Second try: both pass. All green. Rahul gives you a high-five.',
+            hi: 'दूसरी कोशिश: दोनों पास। सब हरा। राहुल आपको हाई-फ़ाइव देता है।'
+          },
+          real: {
+            en: 'A test that passes on a rerun hasn’t fixed anything. Bugs that show up only with certain inputs are exactly the ones that escape into real chips.',
+            hi: 'दोबारा चलाने पर पास होने वाले टेस्ट ने कुछ ठीक नहीं किया। जो बग सिर्फ़ कुछ ख़ास इनपुट पर दिखते हैं, वही असली चिप तक पहुँच जाते हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Mark them as known issues and report 99.96% passing.', hi: 'उन्हें “ज्ञात समस्या” लिखकर 99.96% पास की रिपोर्ट दो।' },
+          fx: { quality: -1, team: -1 }, set: 'hidden',
+          out: {
+            en: '99.96% sounds great in the morning meeting. Then your lead asks one question: “What do those two tests check?” You don’t know.',
+            hi: 'सुबह की मीटिंग में 99.96% बढ़िया सुनाई देता है। फिर आपकी लीड एक सवाल पूछती हैं: “वे दो टेस्ट क्या जाँचते हैं?” आपको नहीं पता।'
+          },
+          real: {
+            en: 'A chip is judged by its worst case, not its average. One bug in the wrong place can make a whole batch of chips useless.',
+            hi: 'चिप को उसके सबसे बुरे हाल से आँका जाता है, औसत से नहीं। ग़लत जगह एक बग पूरे बैच की चिपों को बेकार कर सकता है।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'task'
+    },
+
+    task: {
+      type: 'task', widget: 'logic', time: '11:30',
+      place: { en: 'Your desk', hi: 'आपकी डेस्क' },
+      text: {
+        en: 'Your lead, Shalini, asks you to check the pump-control block against its specification by hand. Flip the inputs like a real test, watch what the chip does, and report the input combination where it breaks the spec.',
+        hi: 'आपकी लीड, शालिनी, आपसे पंप-कंट्रोल ब्लॉक को उसके स्पेसिफ़िकेशन से हाथ से जाँचने को कहती हैं। असली टेस्ट की तरह इनपुट बदलिए, देखिए चिप क्या करती है, और वह इनपुट जोड़ी रिपोर्ट कीजिए जहाँ वह नियम तोड़ती है।'
+      },
+      data: {
+        spec: { en: 'The pump motor may run only when the tank is NOT full, AND either the timer is on OR the farmer presses the button.', hi: 'पंप मोटर तभी चल सकती है जब टंकी भरी न हो, और साथ में या तो टाइमर चालू हो या किसान बटन दबाए।' },
+        inputs: [
+          { label: { en: 'Tank full', hi: 'टंकी भरी' } },
+          { label: { en: 'Timer on', hi: 'टाइमर चालू' } },
+          { label: { en: 'Button', hi: 'बटन दबा' } }
+        ],
+        out: { en: 'Pump motor', hi: 'पंप मोटर' },
+        fix: { en: 'The designer wired the button into the OR gate after the “tank not full” check, so pressing the button skips that check. The OR must come first: motor = NOT full AND (timer OR button).', hi: 'डिज़ाइनर ने बटन को “टंकी भरी नहीं” वाली जाँच के बाद OR गेट में जोड़ दिया, इसलिए बटन दबाने पर वह जाँच छूट जाती है। OR पहले आना चाहिए: मोटर = टंकी भरी नहीं AND (टाइमर OR बटन)।' }
+      },
+      fx: { win: { quality: 2 }, lose: { quality: -1, time: -1 } },
+      real: {
+        en: 'Verification engineers check a design against its specification, case by case. Real chips have far too many input combinations to try by hand, so engineers write automated tests and also use “formal” tools that check every case mathematically.',
+        hi: 'वेरिफ़िकेशन इंजीनियर डिज़ाइन को उसके स्पेसिफ़िकेशन से एक-एक केस करके जाँचते हैं। असली चिप में इनपुट जोड़ियाँ इतनी ज़्यादा होती हैं कि हाथ से नहीं जाँची जा सकतीं, इसलिए इंजीनियर स्वचालित टेस्ट लिखते हैं और ऐसे “फ़ॉर्मल” टूल भी इस्तेमाल करते हैं जो हर केस गणित से जाँचते हैं।'
+      },
+      check: 'ok',
+      next: [{ if: 'hidden', go: 'b2' }, { go: 'b1' }]
+    },
+
+    b1: {
+      type: 'choice', time: '14:00',
+      place: { en: 'Design team area', hi: 'डिज़ाइन टीम का हिस्सा' },
+      text: {
+        en: 'The pump-block bug explains both failing tests. The block was written by Venkat, a senior designer with 15 years’ experience. The deadline has everyone on edge, and Venkat has been snapping at people all week.',
+        hi: 'पंप-ब्लॉक का बग दोनों फ़ेल टेस्ट की वजह समझा देता है। यह ब्लॉक वेंकट ने लिखा था, 15 साल के अनुभव वाले सीनियर डिज़ाइनर। डेडलाइन से सब तनाव में हैं, और वेंकट पूरे हफ़्ते लोगों पर झुँझलाते रहे हैं।'
+      },
+      choices: [
+        {
+          label: { en: 'File a clear bug report with the failing inputs, the waveform and the line of the spec, then walk over and show him.', hi: 'फ़ेल होने वाले इनपुट, वेवफ़ॉर्म और स्पेसिफ़िकेशन की लाइन के साथ साफ़ बग रिपोर्ट दर्ज करो, फिर उनके पास जाकर दिखाओ।' },
+          fx: { team: 2, quality: 1 }, pro: true,
+          out: {
+            en: 'Venkat reads it, goes quiet, then laughs. “Good catch. That would have flooded someone’s field.” He fixes it in twenty minutes and asks you to review his fix.',
+            hi: 'वेंकट पढ़ते हैं, चुप हो जाते हैं, फिर हँस पड़ते हैं। “बढ़िया पकड़ा। इससे किसी का खेत डूब जाता।” वे बीस मिनट में उसे ठीक कर देते हैं और आपसे अपने सुधार की समीक्षा करने को कहते हैं।'
+          },
+          real: {
+            en: 'Bug reports with exact steps to reproduce get fixed fast. Good verification engineers criticise the design, never the designer.',
+            hi: 'दोहराने के ठीक-ठीक तरीक़े वाली बग रिपोर्ट जल्दी ठीक होती हैं। अच्छे वेरिफ़िकेशन इंजीनियर डिज़ाइन की आलोचना करते हैं, डिज़ाइनर की कभी नहीं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Post in the team group: “Senior designer’s block is broken. Again.”', hi: 'टीम ग्रुप में लिखो: “सीनियर डिज़ाइनर का ब्लॉक फिर टूटा है।”' },
+          fx: { team: -2, quality: 1 },
+          out: {
+            en: 'The bug gets fixed, but Venkat stops answering your messages. For the next two days, every question you ask him takes hours.',
+            hi: 'बग ठीक हो जाता है, पर वेंकट आपके मैसेज का जवाब देना बंद कर देते हैं। अगले दो दिन उनसे पूछे गए हर सवाल में घंटों लगते हैं।'
+          },
+          real: {
+            en: 'A chip is built by dozens or hundreds of engineers together. Public blame makes people hide problems, which is the worst thing that can happen on a chip project.',
+            hi: 'एक चिप दर्जनों या सैकड़ों इंजीनियर मिलकर बनाते हैं। सबके सामने दोष देने से लोग समस्याएँ छिपाने लगते हैं, जो चिप प्रोजेक्ट में सबसे बुरी बात है।'
+          },
+          check: 'varies'
+        },
+        {
+          label: { en: 'Quietly fix it yourself in his code. It’s faster.', hi: 'चुपचाप उनके कोड में ख़ुद ठीक कर दो। जल्दी होगा।' },
+          fx: { time: 1, team: -1, quality: -2 },
+          out: {
+            en: 'Your fix passes your test but breaks a timing rule you didn’t know about. Venkat finds it the next morning: “Who changed my block?”',
+            hi: 'आपका सुधार आपका टेस्ट पास कर लेता है, पर एक टाइमिंग नियम तोड़ देता है जिसके बारे में आपको पता नहीं था। अगली सुबह वेंकट पकड़ लेते हैं: “मेरा ब्लॉक किसने बदला?”'
+          },
+          real: {
+            en: 'In real projects every change goes through version control and a review by the block’s owner. Untracked changes are a common source of new bugs.',
+            hi: 'असली प्रोजेक्ट में हर बदलाव वर्ज़न कंट्रोल और ब्लॉक के मालिक की समीक्षा से गुज़रता है। बिना रिकॉर्ड के बदलाव नए बगों की आम वजह हैं।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'c'
+    },
+
+    b2: {
+      type: 'choice', time: '14:00',
+      place: { en: 'Shalini’s desk', hi: 'शालिनी की डेस्क' },
+      text: {
+        en: 'Shalini frowns at her screen. “This pump-block bug? This morning’s overnight run caught it too. Two failing tests. Why does your report say everything passed?”',
+        hi: 'शालिनी अपनी स्क्रीन देखकर भौंहें सिकोड़ती हैं। “यह पंप-ब्लॉक वाला बग? आज सुबह रात भर वाले रन ने भी इसे पकड़ा था। दो फ़ेल टेस्ट। तुम्हारी रिपोर्ट में सब पास क्यों लिखा है?”'
+      },
+      choices: [
+        {
+          label: { en: 'Own it: “I reran them until they passed. That was wrong.” Then add both tests to the must-pass list.', hi: 'ज़िम्मेदारी लो: “मैंने उन्हें पास होने तक दोबारा चलाया। वह ग़लत था।” फिर दोनों टेस्ट को “पास होना ज़रूरी” वाली सूची में डालो।' },
+          fx: { quality: 2, team: 1 }, pro: true,
+          out: {
+            en: 'Shalini nods slowly. “Everyone does that once. Only once.” She asks you to give the new hires a five-minute talk on random seeds.',
+            hi: 'शालिनी धीरे से सिर हिलाती हैं। “हर कोई ऐसा एक बार करता है। बस एक बार।” वे आपसे नए लोगों को रैंडम सीड पर पाँच मिनट की बात बताने को कहती हैं।'
+          },
+          real: {
+            en: 'An honest status report matters more than a perfect-looking one. Before tape-out, chip teams agree “sign-off” rules, such as which tests must pass and how much of the design the tests have covered.',
+            hi: 'ईमानदार स्टेटस रिपोर्ट, बढ़िया दिखने वाली रिपोर्ट से ज़्यादा मायने रखती है। टेप-आउट से पहले चिप टीमें “साइन-ऑफ़” नियम तय करती हैं, जैसे कौन-से टेस्ट पास होने ज़रूरी हैं और टेस्ट ने डिज़ाइन का कितना हिस्सा जाँचा।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Blame the tool: “The simulator must be flaky.”', hi: 'टूल पर दोष डालो: “सिम्युलेटर में ही गड़बड़ होगी।”' },
+          fx: { team: -2, quality: -1 },
+          out: {
+            en: 'Shalini reruns the test with the original seed. It fails every time. “The tool is fine,” she says, and from now on she double-checks all your reports.',
+            hi: 'शालिनी मूल सीड से टेस्ट दोबारा चलाती हैं। वह हर बार फ़ेल होता है। “टूल ठीक है,” वे कहती हैं, और अब से आपकी हर रिपोर्ट दोबारा जाँचती हैं।'
+          },
+          real: {
+            en: 'Given the same design, test and seed, a simulator gives the same result every time. “The tool is broken” is rarely the answer.',
+            hi: 'वही डिज़ाइन, टेस्ट और सीड देने पर सिम्युलेटर हर बार वही नतीजा देता है। “टूल ख़राब है” शायद ही कभी सही जवाब होता है।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Say Rahul told you to rerun them.', hi: 'कह दो कि राहुल ने दोबारा चलाने को कहा था।' },
+          fx: { team: -2 },
+          out: {
+            en: '“You signed the report, not Rahul,” says Shalini. Rahul hears about it before lunch.',
+            hi: '“रिपोर्ट पर दस्तख़त तुमने किए, राहुल ने नहीं,” शालिनी कहती हैं। दोपहर के खाने से पहले राहुल तक बात पहुँच जाती है।'
+          },
+          real: {
+            en: 'Whoever signs a report owns it. In engineering teams, passing the blame damages trust far more than the original mistake.',
+            hi: 'जो रिपोर्ट पर दस्तख़त करता है, वही उसका ज़िम्मेदार है। इंजीनियरिंग टीमों में दोष दूसरे पर डालना, मूल ग़लती से कहीं ज़्यादा भरोसा तोड़ता है।'
+          },
+          check: 'varies'
+        }
+      ],
+      next: 'c'
+    },
+
+    c: {
+      type: 'choice', time: '18:30',
+      place: { en: 'Project review', hi: 'प्रोजेक्ट समीक्षा' },
+      text: {
+        en: 'The fix is in. But a full regression run takes 30 hours, and tape-out is in two days. The project manager asks: “Can we skip the full run and only retest the pump block? The fab slot is booked, and missing it costs weeks.”',
+        hi: 'सुधार हो गया। पर पूरा रिग्रेशन रन 30 घंटे लेता है, और टेप-आउट दो दिन में है। प्रोजेक्ट मैनेजर पूछते हैं: “क्या हम पूरा रन छोड़कर सिर्फ़ पंप ब्लॉक दोबारा जाँच लें? फ़ैब का स्लॉट बुक है, और वह छूटा तो हफ़्तों की देरी।”'
+      },
+      choices: [
+        {
+          label: { en: 'Propose a plan: run the most important tests first, spread the full run across extra servers, and tape out only if everything passes.', hi: 'योजना रखो: सबसे ज़रूरी टेस्ट पहले चलाओ, पूरा रन अतिरिक्त सर्वरों पर बाँटो, और सब पास हो तभी टेप-आउट करो।' },
+          fx: { quality: 1, time: 2, team: 1 }, pro: true,
+          out: {
+            en: 'The manager borrows 200 servers from another team. The full run finishes in 14 hours: all green. SURYA tapes out on time.',
+            hi: 'मैनेजर दूसरी टीम से 200 सर्वर उधार लेते हैं। पूरा रन 14 घंटे में ख़त्म: सब हरा। SURYA समय पर टेप-आउट होती है।'
+          },
+          real: {
+            en: 'Teams speed up verification with more computing power and smart test priorities. Skipping checks to hit a date is how bugs reach customers.',
+            hi: 'टीमें ज़्यादा कंप्यूटिंग ताक़त और टेस्ट की समझदार प्राथमिकता से वेरिफ़िकेशन तेज़ करती हैं। तारीख़ पकड़ने के लिए जाँच छोड़ना ही वह रास्ता है जिससे बग ग्राहकों तक पहुँचते हैं।'
+          },
+          check: 'ok'
+        },
+        {
+          label: { en: 'Skip the full run. The fix was tiny.', hi: 'पूरा रन छोड़ दो। सुधार बहुत छोटा था।' },
+          fx: { time: 2, quality: -2 },
+          out: {
+            en: 'SURYA tapes out on schedule. Three months later the first chips arrive, and a different block, accidentally touched by the fix, doesn’t work.',
+            hi: 'SURYA तय समय पर टेप-आउट होती है। तीन महीने बाद पहली चिपें आती हैं, और एक दूसरा ब्लॉक, जिसे सुधार ने ग़लती से छू दिया था, काम नहीं करता।'
+          },
+          real: {
+            en: 'Small fixes can have side effects elsewhere, which is why full “regression” testing exists. A bug found after manufacturing can mean new masks for the fab, costing crores of rupees and months of delay; the cost depends on the technology.',
+            hi: 'छोटे सुधार कहीं और असर डाल सकते हैं, इसीलिए पूरा “रिग्रेशन” टेस्ट होता है। बनने के बाद मिला बग फ़ैब के लिए नए मास्क माँग सकता है, जिसमें करोड़ों रुपये और महीनों की देरी लगती है; लागत तकनीक पर निर्भर है।'
+          },
+          check: 'varies'
+        },
+        {
+          label: { en: 'Insist on delaying tape-out by a month, to be completely sure.', hi: 'पूरी तरह पक्का होने के लिए टेप-आउट एक महीना टालने पर अड़ जाओ।' },
+          fx: { time: -3, quality: 1 },
+          out: {
+            en: 'The fab slot is lost, and the next one is six weeks away. The pump company, your customer, starts talking to another chip supplier.',
+            hi: 'फ़ैब का स्लॉट चला जाता है, और अगला छह हफ़्ते बाद है। पंप कंपनी, आपकी ग्राहक, दूसरे चिप सप्लायर से बात करने लगती है।'
+          },
+          real: {
+            en: 'No chip is ever “completely” verified. The skill is knowing when the evidence is strong enough, using agreed sign-off rules.',
+            hi: 'कोई भी चिप कभी “पूरी तरह” जाँची नहीं जाती। हुनर यह जानना है कि सबूत कब काफ़ी मज़बूत है, तय साइन-ऑफ़ नियमों के आधार पर।'
+          },
+          check: 'ok'
+        }
+      ],
+      next: 'end'
+    }
+  },
+
+  endings: [
+    {
+      id: 'respin', mood: 'low', if: { stat: 'quality', lte: 3 },
+      title: { en: 'Back to the Fab', hi: 'फिर से फ़ैब' },
+      text: {
+        en: 'The chips came back from the fab with a bug inside. There’s no “update” button for silicon: fixing it means new masks, months of delay and a very expensive lesson.',
+        hi: 'फ़ैब से चिपें अंदर एक बग के साथ लौटीं। सिलिकॉन के लिए कोई “अपडेट” बटन नहीं: सुधार का मतलब नए मास्क, महीनों की देरी और बहुत महँगा सबक़।'
+      }
+    },
+    {
+      id: 'late', mood: 'low', if: { stat: 'time', lte: 3 },
+      title: { en: 'Missed the Slot', hi: 'स्लॉट छूट गया' },
+      text: {
+        en: 'Careful work, but the schedule slipped. In the chip business, being late can cost you the customer, even with a perfect design.',
+        hi: 'काम सावधानी से हुआ, पर समय फिसल गया। चिप के कारोबार में देर होने से ग्राहक जा सकता है, डिज़ाइन चाहे कितना भी बढ़िया हो।'
+      }
+    },
+    {
+      id: 'silicon', mood: 'best', if: { stat: '*', gte: 21 },
+      title: { en: 'First Silicon Works!', hi: 'पहली चिप चल पड़ी!' },
+      text: {
+        en: 'Three months later the first chips arrive. You power one up, and in a test field a solar pump hums into life. The bug you caught is not inside a single one of them.',
+        hi: 'तीन महीने बाद पहली चिपें आती हैं। आप एक को चालू करते हैं, और एक परीक्षण खेत में सोलर पंप गुनगुनाते हुए चल पड़ता है। आपका पकड़ा हुआ बग उनमें से किसी एक में भी नहीं है।'
+      }
+    },
+    {
+      id: 'grind', mood: 'mid',
+      title: { en: 'Regression Running', hi: 'टेस्ट अब भी चल रहे हैं' },
+      text: {
+        en: 'Some good catches, some shortcuts. The servers hum through the night, and so does your to-do list.',
+        hi: 'कुछ अच्छी पकड़, कुछ शॉर्टकट। सर्वर रात भर चलते रहते हैं, और आपकी कामों की सूची भी।'
+      }
+    }
+  ],
+
+  report: {
+    pathShort: { en: 'Class 11–12 PCM → JEE Main / state CET → B.Tech in Electronics (ECE/EEE) → learn Verilog and verification → chip design job (optional: GATE → M.Tech in VLSI)', hi: 'कक्षा 11–12 PCM → JEE Main / राज्य CET → इलेक्ट्रॉनिक्स (ECE/EEE) में B.Tech → Verilog और वेरिफ़िकेशन सीखें → चिप डिज़ाइन की नौकरी (वैकल्पिक: GATE → VLSI में M.Tech)' },
+    salary: [
+      {
+        level: { en: 'Fresher design or verification engineer', hi: 'फ़्रेशर डिज़ाइन या वेरिफ़िकेशन इंजीनियर' },
+        range: { en: '₹4–7 lakh / year', hi: '₹4–7 लाख / साल' },
+        note: { en: 'Big product companies can pay much more; small service firms often pay less. Sources disagree.', hi: 'बड़ी प्रोडक्ट कंपनियाँ कहीं ज़्यादा दे सकती हैं; छोटी सर्विस कंपनियाँ अक्सर कम। स्रोतों में मतभेद है।' },
+        check: 'varies'
+      },
+      {
+        level: { en: '2–5 years’ experience', hi: '2–5 साल का अनुभव' },
+        range: { en: '₹7–15 lakh / year', hi: '₹7–15 लाख / साल' },
+        note: { en: 'Verification and physical design skills are in demand.', hi: 'वेरिफ़िकेशन और फ़िज़िकल डिज़ाइन के हुनर की माँग है।' },
+        check: 'varies'
+      },
+      {
+        level: { en: '8+ years, senior or lead engineer', hi: '8+ साल, सीनियर या लीड इंजीनियर' },
+        range: { en: '₹18–35 lakh+ / year', hi: '₹18–35 लाख+ / साल' },
+        note: { en: 'Top product companies and chip architects can earn far more. Few reliable surveys.', hi: 'बड़ी प्रोडक्ट कंपनियाँ और चिप आर्किटेक्ट इससे कहीं ज़्यादा कमा सकते हैं। भरोसेमंद सर्वे कम हैं।' },
+        check: 'unsure'
+      }
+    ],
+    roadmap: [
+      {
+        when: { en: 'Now · Class 10', hi: 'अभी · कक्षा 10' },
+        title: { en: 'Choose PCM', hi: 'PCM चुनें' },
+        text: { en: 'Electronics engineering needs Physics and Maths in Class 11–12. Enjoy puzzles and logic? That is the heart of this job.', hi: 'इलेक्ट्रॉनिक्स इंजीनियरिंग के लिए कक्षा 11–12 में भौतिकी और गणित चाहिए। पहेलियाँ और तर्क पसंद हैं? यही इस काम का दिल है।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'Class 12', hi: 'कक्षा 12' },
+        title: { en: 'JEE Main or your state CET', hi: 'JEE Main या अपने राज्य का CET' },
+        text: { en: 'These lead to a B.Tech in Electronics & Communication (ECE) or Electrical & Electronics (EEE). Government and private colleges across India offer them.', hi: 'इनसे इलेक्ट्रॉनिक्स एंड कम्युनिकेशन (ECE) या इलेक्ट्रिकल एंड इलेक्ट्रॉनिक्स (EEE) में B.Tech मिलता है। पूरे भारत में सरकारी और निजी कॉलेज ये पढ़ाते हैं।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'B.Tech · 4 years', hi: 'B.Tech · 4 साल' },
+        title: { en: 'Learn digital design and Verilog', hi: 'डिजिटल डिज़ाइन और Verilog सीखें' },
+        text: { en: 'Logic gates, digital electronics and hardware languages such as Verilog and SystemVerilog. Build small projects on a low-cost FPGA board.', hi: 'लॉजिक गेट, डिजिटल इलेक्ट्रॉनिक्स और Verilog व SystemVerilog जैसी हार्डवेयर भाषाएँ। कम क़ीमत वाले FPGA बोर्ड पर छोटे प्रोजेक्ट बनाइए।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'In college', hi: 'कॉलेज में' },
+        title: { en: 'Chips to Startup (C2S)', hi: 'चिप्स टू स्टार्टअप (C2S)' },
+        text: { en: 'A Government of India programme (MeitY) that aims to train 85,000 chip design engineers, with training and design tools at hundreds of colleges. Ask whether your college takes part.', hi: 'भारत सरकार (MeitY) का कार्यक्रम, जिसका लक्ष्य 85,000 चिप डिज़ाइन इंजीनियर तैयार करना है, सैकड़ों कॉलेजों में ट्रेनिंग और डिज़ाइन टूल के साथ। पूछिए कि क्या आपका कॉलेज इसमें शामिल है।' },
+        check: 'varies'
+      },
+      {
+        when: { en: 'Optional · 2 years', hi: 'वैकल्पिक · 2 साल' },
+        title: { en: 'GATE → M.Tech in VLSI', hi: 'GATE → VLSI में M.Tech' },
+        text: { en: 'Helps for core design roles. IITs, NITs and other institutes offer M.Tech courses in VLSI and microelectronics.', hi: 'कोर डिज़ाइन भूमिकाओं में मदद करता है। IIT, NIT और दूसरे संस्थान VLSI और माइक्रोइलेक्ट्रॉनिक्स में M.Tech कराते हैं।' },
+        check: 'ok'
+      },
+      {
+        when: { en: 'First job', hi: 'पहली नौकरी' },
+        title: { en: 'Join a chip design team', hi: 'चिप डिज़ाइन टीम से जुड़ें' },
+        text: { en: 'Mostly in Bengaluru, Hyderabad and Noida. Common roles: design, verification, physical design and analog layout.', hi: 'ज़्यादातर बेंगलुरु, हैदराबाद और नोएडा में। आम भूमिकाएँ: डिज़ाइन, वेरिफ़िकेशन, फ़िज़िकल डिज़ाइन और एनालॉग लेआउट।' },
+        check: 'varies'
+      }
+    ],
+    good: [
+      { en: 'India is building its chip industry, with government support through the India Semiconductor Mission.', hi: 'भारत इंडिया सेमीकंडक्टर मिशन के ज़रिए सरकारी मदद से अपना चिप उद्योग खड़ा कर रहा है।' },
+      { en: 'Pay grows fast with skill, and your skills are valued worldwide.', hi: 'हुनर के साथ वेतन तेज़ी से बढ़ता है, और आपका हुनर दुनिया भर में क़ीमती है।' },
+      { en: 'What you build ends up in phones, cars, pumps and satellites.', hi: 'आप जो बनाते हैं वह फ़ोन, गाड़ियों, पंपों और उपग्रहों में पहुँचता है।' }
+    ],
+    hard: [
+      { en: 'Long hours before tape-out deadlines.', hi: 'टेप-आउट की डेडलाइन से पहले लंबे घंटे।' },
+      { en: 'Tools change constantly; you never stop learning.', hi: 'टूल लगातार बदलते हैं; सीखना कभी नहीं रुकता।' },
+      { en: 'Most jobs are in a few big cities.', hi: 'ज़्यादातर नौकरियाँ कुछ बड़े शहरों में हैं।' }
+    ],
+    startNow: [
+      { en: 'Write a rule like “fan on if it’s hot AND someone is home” using AND, OR and NOT, then draw the gates.', hi: '“गर्मी हो AND कोई घर पर हो तो पंखा चालू” जैसा नियम AND, OR और NOT से लिखिए, फिर गेट बनाइए।' },
+      { en: 'Try a free online logic-gate simulator and build a circuit that adds two 1-bit numbers (a half adder).', hi: 'कोई मुफ़्त ऑनलाइन लॉजिक-गेट सिम्युलेटर आज़माइए और दो 1-बिट संख्याएँ जोड़ने वाला सर्किट (हाफ़ ऐडर) बनाइए।' },
+      { en: 'With an adult’s permission, open an old remote or toy, find the chips and look up their part numbers online.', hi: 'किसी बड़े की अनुमति से एक पुराना रिमोट या खिलौना खोलिए, उसकी चिपें खोजिए और उनके पार्ट नंबर ऑनलाइन देखिए।' }
+    ],
+    related: ['sound-engineer', 'actuary'],
+    alsoTry: [
+      { en: 'Embedded systems engineer', hi: 'एम्बेडेड सिस्टम इंजीनियर' },
+      { en: 'PCB design engineer', hi: 'PCB डिज़ाइन इंजीनियर' },
+      { en: 'Semiconductor fab technician', hi: 'सेमीकंडक्टर फ़ैब टेक्नीशियन' },
+      { en: 'Electronics test engineer', hi: 'इलेक्ट्रॉनिक्स टेस्ट इंजीनियर' }
+    ],
+    sources: [
+      { label: { en: 'PIB backgrounder: India’s semiconductor push and Chips to Startup', hi: 'PIB पृष्ठभूमि: भारत की सेमीकंडक्टर पहल और चिप्स टू स्टार्टअप' }, url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2211220', check: 'ok' },
+      { label: { en: 'Digital India: Chips to Startup progress towards 85,000 engineers', hi: 'डिजिटल इंडिया: 85,000 इंजीनियरों के लक्ष्य की ओर चिप्स टू स्टार्टअप की प्रगति' }, url: 'https://www.digitalindia.gov.in/press_release/under-chips-to-startups-c2s-india-made-significant-progress-towards-its-target-of-training-85000-semiconductor-engineers/', check: 'ok' },
+      { label: { en: 'Futurense: VLSI engineer pay by experience (2026)', hi: 'Futurense: अनुभव के हिसाब से VLSI इंजीनियर वेतन (2026)' }, url: 'https://futurense.com/blog/vlsi-engineer-salary-in-india', check: 'varies' },
+      { label: { en: 'AmbitionBox: VLSI verification engineer salaries', hi: 'AmbitionBox: VLSI वेरिफ़िकेशन इंजीनियर वेतन' }, url: 'https://ambitionbox.com/profile/vlsi-verification-engineer-salary', check: 'varies' },
+      { label: { en: 'Payscale: design verification engineer salaries in India', hi: 'Payscale: भारत में डिज़ाइन वेरिफ़िकेशन इंजीनियर वेतन' }, url: 'https://payscale.com/research/IN/Job=Design_Verification_Engineer/Salary', check: 'varies' }
+    ]
+  }
+});
+
+</script>
+<script>
 /* Ek Din — "try the real skill" tasks.
    Each widget: (el, data, kit, done) → { destroy() }.
    kit = { t, ui, icon, esc }. done({ score: 0..1, msg: [{ k: uiKey, v: vars }] }). */
@@ -3854,6 +5349,400 @@ EkDin.add({
     }
     el.addEventListener('click', onClick);
     return { destroy() { el.removeEventListener('click', onClick); } };
+  };
+
+  const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------------- Actuary: price rain insurance from past monsoons ----------------
+     data: { from: first year, rain: [mm per year], trigger: mm, payout: ₹ per hectare, min, max, step, start }
+     Step 1: tap the years that would have paid. Step 2: set a premium and watch the company's balance. */
+  W.premium = function (el, d, kit, done) {
+    const rain = d.rain, N = rain.length, trig = d.trigger, pay = d.payout;
+    const dry = new Set();
+    rain.forEach((v, i) => { if (v < trig) dry.add(i); });
+    const exp = (dry.size * pay) / N, lo = exp * 1.1, hi = exp * 1.5;
+    const marked = new Set();
+    let step = 1, miss = 0, over = false, price = d.start || 1000;
+
+    const X0 = 40, X1 = 394, T = 18, B = 196, VMIN = 300, VMAX = 1000, bw = (X1 - X0) / N;
+    const yOf = (v) => B - ((Math.max(VMIN, Math.min(VMAX, v)) - VMIN) / (VMAX - VMIN)) * (B - T);
+    const yr = (i) => d.from + i;
+    function chart() {
+      let s = '';
+      [400, 600, 800, 1000].forEach((v) => {
+        s += `<path d="M${X0} ${yOf(v).toFixed(1)}H${X1}" class="pg"/><text x="${X0 - 5}" y="${(yOf(v) + 4).toFixed(1)}" text-anchor="end" class="pt">${v}</text>`;
+      });
+      rain.forEach((v, i) => {
+        const x = X0 + i * bw + 2, y = yOf(v);
+        s += `<g class="rb" data-i="${i}" role="button" tabindex="0" aria-pressed="false" aria-label="${kit.esc(kit.ui('prem_bar', { yr: yr(i), mm: v }))}">
+          <rect class="hit" x="${(X0 + i * bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${B - T + 22}" fill="transparent"/>
+          <rect class="bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(B - y).toFixed(1)}" rx="2.5"/>
+          <text class="bv" x="${(x + (bw - 4) / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle">${v}</text>
+          ${i % 2 === 0 ? `<text class="pt" x="${(x + (bw - 4) / 2).toFixed(1)}" y="${B + 15}" text-anchor="middle">’${String(yr(i)).slice(2)}</text>` : ''}
+        </g>`;
+      });
+      const ty = yOf(trig).toFixed(1);
+      s += `<path d="M${X0} ${ty}H${X1}" class="trig"/><text x="${X1}" y="10" text-anchor="end" class="trigt">- - ${kit.esc(kit.ui('prem_trig', { t: trig }))}</text>`;
+      return `<svg class="prem-svg" viewBox="0 0 400 216" role="group" aria-label="${kit.esc(kit.ui('prem_axis'))}">
+        <text x="4" y="10" class="pt">${kit.esc(kit.ui('prem_axis'))}</text>${s}</svg>`;
+    }
+    function fundSvg() {
+      let bal = 0, pts = [[0, 0]], minB = 0, maxB = 0;
+      rain.forEach((v, i) => { bal += price - (dry.has(i) ? pay : 0); pts.push([i + 1, bal]); minB = Math.min(minB, bal); maxB = Math.max(maxB, bal); });
+      const span = Math.max(maxB - minB, pay), W2 = 400, H2 = 120, pad = 14;
+      const fx = (i) => 30 + (i / N) * (W2 - 40), fy = (b) => pad + ((maxB - b) / span) * (H2 - 2 * pad);
+      const line = pts.map((p) => fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join(' ');
+      const z = fy(0).toFixed(1), end = pts[pts.length - 1][1];
+      return `<svg class="prem-fund" viewBox="0 0 ${W2} ${H2}" aria-hidden="true">
+        <path d="M30 ${z}H${W2 - 10}" class="zero"/><text x="26" y="${(+z + 4).toFixed(1)}" text-anchor="end" class="pt">0</text>
+        <polygon points="30,${z} ${line} ${fx(N).toFixed(1)},${z}" class="${end >= 0 ? 'fpos' : 'fneg'}"/>
+        <polyline points="${line}" class="fl"/>
+        <circle cx="${fx(N).toFixed(1)}" cy="${fy(end).toFixed(1)}" r="4.5" class="${end >= 0 ? 'dpos' : 'dneg'}"/></svg>`;
+    }
+    function stats() {
+      const inn = price * N, out = dry.size * pay, net = inn - out;
+      return `<div class="prem-stats">
+        <div><small>${kit.esc(kit.ui('prem_in', { y: N }))}</small><b>${inr(inn)}</b></div>
+        <div><small>${kit.esc(kit.ui('prem_out'))}</small><b>${inr(out)}</b></div>
+        <div class="${net >= 0 ? 'pos' : 'neg'}"><small>${kit.esc(kit.ui('prem_net'))}</small><b>${net >= 0 ? '+' : '−'}${inr(Math.abs(net))}</b></div></div>`;
+    }
+    function render() {
+      el.innerHTML = `<div class="wg wg-prem">
+        <p class="wq">${kit.esc(step === 1 ? kit.ui('prem_q1', { pay: inr(pay), t: trig }) : kit.ui('prem_q2', { n: dry.size, y: N }))}</p>
+        <div class="prem-chart${step === 2 ? ' locked' : ''}">${chart()}</div>
+        ${step === 1 ? `<p class="whint" aria-live="polite"></p>
+        <div class="led-bar"><span class="prem-count" aria-live="polite">${kit.esc(kit.ui('prem_marked', { n: marked.size }))}</span>
+          <button type="button" class="btn prem-check">${kit.esc(kit.ui('prem_check'))}</button></div>` : `
+        <div class="prem-ctl"><label for="prem-r">${kit.esc(kit.ui('prem_price'))}: <output>${inr(price)}</output></label>
+          <input id="prem-r" type="range" min="${d.min}" max="${d.max}" step="${d.step}" value="${price}"></div>
+        <div class="prem-live">${stats()}<p class="prem-fl">${kit.esc(kit.ui('prem_fund'))}</p><div class="prem-fw">${fundSvg()}</div></div>
+        <button type="button" class="btn go prem-go">${kit.esc(kit.ui('prem_go'))}</button>`}
+        <p class="wnote">${kit.icon('info', 16)} ${kit.esc(kit.ui('prem_note'))}</p>
+      </div>`;
+      paint();
+    }
+    function paint() {
+      el.querySelectorAll('.rb').forEach((g) => {
+        const i = +g.dataset.i;
+        g.classList.toggle('on', marked.has(i));
+        g.setAttribute('aria-pressed', marked.has(i));
+        if (step === 2) { g.classList.toggle('dry', dry.has(i)); g.setAttribute('tabindex', '-1'); }
+      });
+      const c = el.querySelector('.prem-count');
+      if (c) c.textContent = kit.ui('prem_marked', { n: marked.size });
+    }
+    function toggle(g) {
+      if (step !== 1 || over || !g) return;
+      const i = +g.dataset.i;
+      if (marked.has(i)) marked.delete(i); else marked.add(i);
+      el.querySelectorAll('.rb').forEach((x) => x.classList.remove('good', 'miss', 'wrong'));
+      paint();
+    }
+    function check() {
+      let ok = 0, extra = 0;
+      marked.forEach((i) => { if (dry.has(i)) ok++; else extra++; });
+      const missed = dry.size - ok;
+      if (!missed && !extra) { step = 2; render(); return; }
+      miss++;
+      el.querySelectorAll('.rb').forEach((g) => {
+        const i = +g.dataset.i;
+        g.classList.toggle('wrong', marked.has(i) && !dry.has(i));
+      });
+      const h = el.querySelector('.whint');
+      if (miss >= 2) {
+        h.textContent = kit.ui('prem_reveal');
+        marked.clear();
+        dry.forEach((i) => marked.add(i));
+        setTimeout(() => { if (!over) { step = 2; render(); } }, 1400);
+        el.querySelector('.prem-check').disabled = true;
+        paint();
+      } else {
+        h.textContent = kit.ui('prem_h1', { ok, miss: missed, extra });
+      }
+    }
+    function submit() {
+      over = true;
+      let verdict = 'prem_fair', base = 1;
+      if (price < exp) { verdict = 'prem_loss'; base = 0; }
+      else if (price < lo) { verdict = 'prem_thin'; base = 0.4; }
+      else if (price > hi) { verdict = 'prem_high'; base = 0.4; }
+      el.querySelector('#prem-r').disabled = true;
+      el.querySelector('.prem-go').disabled = true;
+      done({
+        score: Math.max(0, base - 0.2 * miss),
+        msg: [{ k: 'prem_done', v: { p: inr(price), e: inr(exp), n: dry.size, y: N, pay: inr(pay) } }, { k: verdict, v: { lo: inr(Math.ceil(lo / 100) * 100), hi: inr(Math.floor(hi / 100) * 100) } }]
+      });
+    }
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.prem-check')) return check();
+      if (e.target.closest('.prem-go') && !over) return submit();
+      toggle(e.target.closest('.rb'));
+    });
+    el.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.rb')) { e.preventDefault(); toggle(e.target.closest('.rb')); }
+    });
+    el.addEventListener('input', (e) => {
+      if (e.target.id !== 'prem-r' || over) return;
+      price = +e.target.value;
+      el.querySelector('.prem-ctl output').textContent = inr(price);
+      el.querySelector('.prem-live').innerHTML = stats() + `<p class="prem-fl">${kit.esc(kit.ui('prem_fund'))}</p><div class="prem-fw">${fundSvg()}</div>`;
+    });
+    render();
+    return { destroy() {} };
+  };
+
+  /* ---------------- Air traffic controller: solve a conflict on radar ----------------
+     data: { q, planes: [{ cs, fl, from: [x, y], to: [x, y] }], options: [{ label, why, right, act: { p, fl } | { p, spd } }] }
+     The screen is 360 × 360 with 4 px to a nautical mile. Planes are safe if 5 NM (20 px) or 1,000 ft (10 FL) apart. */
+  W.radar = function (el, d, kit, done) {
+    const P = d.planes, opts = d.options, SEP = 20, C = 180;
+    let tries = 0, over = false, busy = false, raf = 0;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function model(act) {
+      const at = (t) => P.map((p, i) => {
+        const mine = act && act.p === i;
+        const k = t * (mine && act.spd ? act.spd : 1);
+        const tfl = mine && act.fl ? act.fl : p.fl;
+        const f = Math.min(1, Math.max(0, (t - 0.04) / 0.22));
+        return { x: lerp(p.from[0], p.to[0], k), y: lerp(p.from[1], p.to[1], k), fl: p.fl + (tfl - p.fl) * f, tfl };
+      });
+      let worst = null;
+      for (let t = 0; t <= 1.0001; t += 0.004) {
+        const q = at(t);
+        for (let i = 0; i < q.length; i++) {
+          for (let j = i + 1; j < q.length; j++) {
+            const h = Math.hypot(q[i].x - q[j].x, q[i].y - q[j].y);
+            if (h < SEP && Math.abs(q[i].fl - q[j].fl) < 9.99 && (!worst || h < worst.h)) worst = { i, j, h, t };
+          }
+        }
+      }
+      return { at, worst };
+    }
+    const base = model(null).worst;
+    const flTxt = (q) => {
+      const now = Math.round(q.fl);
+      if (Math.round(q.tfl) === now) return String(now);
+      return now + (q.tfl > q.fl ? '↑' : '↓') + Math.round(q.tfl);
+    };
+    let bg = '';
+    for (let r = 40; r <= 160; r += 40) bg += `<circle cx="${C}" cy="${C}" r="${r}" class="rr"/>`;
+    for (let a = 0; a < 360; a += 10) {
+      const rad = (a * Math.PI) / 180, r1 = a % 30 ? 166 : 160;
+      bg += `<path d="M${(C + Math.sin(rad) * r1).toFixed(1)} ${(C - Math.cos(rad) * r1).toFixed(1)}L${(C + Math.sin(rad) * 172).toFixed(1)} ${(C - Math.cos(rad) * 172).toFixed(1)}" class="rt"/>`;
+    }
+    const tracks = P.map((p) => `<path d="M${p.from[0]} ${p.from[1]}L${p.to[0]} ${p.to[1]}" class="rtrk"/>`).join('');
+    const alert = base ? (() => {
+      const q = model(null).at(base.t), x = (q[base.i].x + q[base.j].x) / 2, y = (q[base.i].y + q[base.j].y) / 2;
+      return `<g class="ralert"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22"/><text x="${x.toFixed(1)}" y="${(y + 36).toFixed(1)}" text-anchor="middle">${kit.esc(kit.ui('radar_alert'))}</text></g>`;
+    })() : '';
+    el.innerHTML = `<div class="wg wg-radar">
+      <svg class="radar-svg" viewBox="0 0 360 360" role="img" aria-label="${kit.esc(kit.ui('radar_label', { list: P.map((p) => p.cs + ' FL' + p.fl).join(', ') }))}">
+        <defs><radialGradient id="rdg"><stop offset="0" stop-color="#0a2418"/><stop offset="1" stop-color="#03100a"/></radialGradient>
+          <linearGradient id="rsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3dff9a" stop-opacity="0"/><stop offset="1" stop-color="#3dff9a" stop-opacity=".28"/></linearGradient></defs>
+        <circle cx="${C}" cy="${C}" r="174" fill="url(#rdg)" stroke="#1d5c3d" stroke-width="2"/>
+        ${bg}<path d="M${C} 14V346M14 ${C}H346" class="rr"/>
+        <text x="${C + 4}" y="${C - 42}" class="rl">10 NM</text>
+        <text x="${C}" y="30" text-anchor="middle" class="rl">N</text>
+        <g class="sweep"><path d="M${C} ${C}L${C + 172} ${C}A172 172 0 0 0 ${(C + 172 * Math.cos(0.5)).toFixed(1)} ${(C - 172 * Math.sin(0.5)).toFixed(1)}Z" fill="url(#rsw)"/></g>
+        ${tracks}${alert}<g class="rplanes"></g><g class="rres"></g>
+      </svg>
+      <p class="wnote">${kit.icon('info', 16)} ${kit.esc(kit.ui('radar_key'))}</p>
+      <p class="wq">${kit.esc(kit.t(d.q))}</p>
+      <div class="qopts">${opts.map((o, i) => `<button type="button" class="qopt" data-i="${i}"><span class="lt">${'ABCD'[i]}</span><span>${kit.esc(kit.t(o.label))}</span></button>`).join('')}</div>
+      <div class="qwhy" aria-live="polite"></div>
+    </div>`;
+    const gP = el.querySelector('.rplanes'), gR = el.querySelector('.rres'), why = el.querySelector('.qwhy');
+    gP.innerHTML = P.map((p, i) => `<g class="rp" data-p="${i}"><path d="M0 -5L5 0L0 5L-5 0Z" class="rsym"/><path d="M4 -4L14 -14" class="rlead"/>
+      <text x="16" y="-18" class="rcs">${kit.esc(p.cs)}</text><text x="16" y="-6" class="rfl">${p.fl}</text></g>`).join('');
+    // Each plane's data block points its own way (up-right, down-right, up-left…) so labels don't pile up
+    // when planes meet; near the screen edge it flips inward.
+    const DIRS = [[1, -1], [1, 1], [-1, -1], [-1, 1]];
+    function draw(q) {
+      gP.querySelectorAll('.rp').forEach((g, i) => {
+        let [sx, sy] = DIRS[i % 4];
+        if (q[i].x > 250) sx = -1; else if (q[i].x < 110) sx = 1;
+        if (q[i].y < 60) sy = 1; else if (q[i].y > 300) sy = -1;
+        g.setAttribute('transform', `translate(${q[i].x.toFixed(1)} ${q[i].y.toFixed(1)})`);
+        g.querySelector('.rlead').setAttribute('d', `M${4 * sx} ${4 * sy}L${14 * sx} ${14 * sy}`);
+        const [cs, fl] = g.querySelectorAll('text');
+        [cs, fl].forEach((tx) => { tx.setAttribute('x', 16 * sx); tx.setAttribute('text-anchor', sx < 0 ? 'end' : 'start'); });
+        cs.setAttribute('y', sy < 0 ? -18 : 20);
+        fl.setAttribute('y', sy < 0 ? -6 : 32);
+        fl.textContent = flTxt(q[i]);
+      });
+    }
+    draw(model(null).at(0));
+    function finish(o, m, b) {
+      busy = false;
+      const q = m.at(m.worst ? m.worst.t : 1);
+      draw(q);
+      if (m.worst) {
+        const a = q[m.worst.i], c = q[m.worst.j];
+        gR.innerHTML = `<circle cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="${SEP / 2}" class="rbad"/><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${SEP / 2}" class="rbad"/>`;
+      } else {
+        gR.innerHTML = q.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${SEP / 2}" class="rok"/>`).join('');
+      }
+      const res = m.worst
+        ? kit.ui('radar_bad', { a: P[m.worst.i].cs, b: P[m.worst.j].cs, nm: (m.worst.h / 4).toFixed(1) })
+        : kit.ui('radar_safe');
+      if (o.right) {
+        over = true;
+        b.classList.add('ok');
+        why.innerHTML = `<p><b>${kit.esc(res)}</b> ${kit.esc(kit.t(o.why))}</p>`;
+        setTimeout(() => done({ score: tries === 1 ? 1 : 0.6, msg: [{ k: tries === 1 ? 'radar_r1' : 'radar_r2' }] }), 500);
+        return;
+      }
+      b.classList.add('bad');
+      if (tries >= 2) {
+        over = true;
+        const r = opts.find((x) => x.right);
+        el.querySelectorAll('.qopt').forEach((x) => { if (opts[+x.dataset.i].right) x.classList.add('ok'); });
+        why.innerHTML = `<p class="bad"><b>${kit.esc(res)}</b> ${kit.esc(kit.t(o.why))}</p>` + (r ? `<p>${kit.esc(kit.t(r.why))}</p>` : '');
+        setTimeout(() => done({ score: 0, msg: [{ k: 'radar_r0' }] }), 500);
+        return;
+      }
+      why.innerHTML = `<p class="bad"><b>${kit.esc(res)}</b> ${kit.esc(kit.t(o.why))} ${kit.esc(kit.ui('quiz_again'))}</p>`;
+      el.querySelectorAll('.qopt').forEach((x) => { if (!x.classList.contains('bad')) x.disabled = false; });
+    }
+    function onClick(e) {
+      const b = e.target.closest('.qopt');
+      if (!b || over || busy || b.disabled) return;
+      const o = opts[+b.dataset.i];
+      tries++;
+      busy = true;
+      el.querySelectorAll('.qopt').forEach((x) => { x.disabled = true; });
+      gR.innerHTML = '';
+      why.innerHTML = '';
+      const al = el.querySelector('.ralert');
+      if (al) al.remove();
+      const m = model(o.act), stopAt = m.worst ? m.worst.t : 1;
+      if (reduced()) return finish(o, m, b);
+      const t0 = performance.now(), dur = 3200 * stopAt;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        draw(m.at(k * stopAt));
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else finish(o, m, b);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    el.addEventListener('click', onClick);
+    return { destroy() { cancelAnimationFrame(raf); el.removeEventListener('click', onClick); } };
+  };
+
+  /* ---------------- Chip design engineer: find the bug in a logic block ----------------
+     data: { spec, inputs: [{ label }] × 3, out, fix } (all bilingual).
+     The circuit as built: out = (NOT a AND b) OR c. The spec: out = NOT a AND (b OR c). */
+  W.logic = function (el, d, kit, done) {
+    const v = [0, 0, 0], tested = new Map();
+    const chip = (a, b, c) => ((!a && b) || c ? 1 : 0);
+    const spec = (a, b, c) => (!a && (b || c) ? 1 : 0);
+    let miss = 0, over = false;
+    const lab = (i) => kit.t(d.inputs[i].label);
+    const sw = (i, y) => `<g class="lsw" data-k="${i}" role="button" tabindex="0" aria-label="${kit.esc(lab(i))}">
+        <text x="8" y="${y - 17}" class="lgt">${kit.esc(lab(i))}</text>
+        <rect x="8" y="${y - 11}" width="40" height="22" rx="11" class="lsw-b"/><circle cx="19" cy="${y}" r="7.5" class="lsw-k"/></g>`;
+    el.innerHTML = `<div class="wg wg-logic">
+      <div class="lg-spec">${kit.icon('doc', 20)}<div><b>${kit.esc(kit.ui('logic_spec'))}</b><p>${kit.esc(kit.t(d.spec))}</p></div></div>
+      <svg class="lg-svg" viewBox="0 0 360 196" role="img" aria-label="${kit.esc(kit.ui('logic_svg'))}">
+        <rect width="360" height="196" rx="14" class="lg-bg"/>
+        <path d="M48 40H80" class="lw w-a"/><path d="M118 40H140V58H170" class="lw w-na"/>
+        <path d="M48 100H150V82H170" class="lw w-b"/>
+        <path d="M212 70H226V97H242" class="lw w-and"/><path d="M48 160H232V123H242" class="lw w-c"/>
+        <path d="M284 110H302" class="lw w-or"/>
+        <path d="M82 26L110 40L82 54Z" class="lgate"/><circle cx="114" cy="40" r="4" class="lgate"/>
+        <path d="M170 48H190A22 22 0 0 1 190 92H170Z" class="lgate"/>
+        <path d="M238 88Q262 88 286 110Q262 132 238 132Q250 110 238 88Z" class="lgate"/>
+        <text x="96" y="70" text-anchor="middle" class="lgn">NOT</text><text x="188" y="74" text-anchor="middle" class="lgn">AND</text><text x="258" y="114" text-anchor="middle" class="lgn">OR</text>
+        ${sw(0, 40)}${sw(1, 100)}${sw(2, 160)}
+        <g class="lpump"><circle cx="326" cy="110" r="22" class="lp-c"/><g class="lp-fan"><path d="M326 110l0-15a7 7 0 0 1 0 15zM326 110l13 7.5a7 7 0 0 1-13-7.5zM326 110l-13 7.5a7 7 0 0 1 13-7.5z" class="lp-f"/></g>
+          <text x="326" y="150" text-anchor="middle" class="lgt lp-t"></text><text x="326" y="80" text-anchor="middle" class="lgt">${kit.esc(kit.t(d.out))}</text></g>
+      </svg>
+      <div class="lg-ins">${[0, 1, 2].map((i) => `<button type="button" class="lg-in" data-k="${i}" aria-pressed="false"><span>${kit.esc(lab(i))}</span><b>0</b></button>`).join('')}</div>
+      <p class="lg-key">${kit.esc(kit.ui('logic_key'))}</p>
+      <div class="lg-row"><p class="lg-out" aria-live="polite"></p><button type="button" class="btn lg-bug">${kit.icon('search', 18)} ${kit.esc(kit.ui('logic_bug'))}</button></div>
+      <p class="whint" aria-live="polite"></p>
+      <details class="lg-log" open><summary>${kit.esc(kit.ui('logic_table'))} <span class="lg-n"></span></summary>
+        <table><thead><tr>${[0, 1, 2].map((i) => `<th>${kit.esc(lab(i))}</th>`).join('')}<th>${kit.esc(kit.ui('logic_chip'))}</th><th class="sc">${kit.esc(kit.ui('logic_spec_col'))}</th></tr></thead>
+        <tbody>${[0, 1, 2, 3, 4, 5, 6, 7].map((r) => `<tr data-r="${r}"><td>${r >> 2 & 1}</td><td>${r >> 1 & 1}</td><td>${r & 1}</td><td class="cc">?</td><td class="sc">${spec(r >> 2 & 1, r >> 1 & 1, r & 1)}</td></tr>`).join('')}</tbody></table></details>
+      <div class="lg-fix" hidden><b>${kit.esc(kit.ui('logic_fix'))}:</b> ${kit.esc(kit.t(d.fix))}</div>
+      <p class="wnote">${kit.icon('info', 16)} ${kit.esc(kit.ui('logic_hint'))}</p>
+    </div>`;
+    const idx = () => v[0] * 4 + v[1] * 2 + v[2];
+    function paint() {
+      const a = v[0], b = v[1], c = v[2], na = a ? 0 : 1, an = na && b ? 1 : 0, o = chip(a, b, c);
+      const set = (cls, on) => el.querySelectorAll('.' + cls).forEach((p) => p.classList.toggle('on', !!on));
+      set('w-a', a); set('w-b', b); set('w-c', c); set('w-na', na); set('w-and', an); set('w-or', o);
+      el.querySelectorAll('.lsw').forEach((g) => {
+        const k = +g.dataset.k;
+        g.classList.toggle('on', !!v[k]);
+        g.querySelector('.lsw-k').setAttribute('cx', v[k] ? 37 : 19);
+      });
+      el.querySelectorAll('.lg-in').forEach((x) => {
+        const k = +x.dataset.k;
+        x.setAttribute('aria-pressed', !!v[k]);
+        x.querySelector('b').textContent = v[k];
+      });
+      el.querySelector('.lpump').classList.toggle('on', !!o);
+      el.querySelector('.lp-t').textContent = kit.ui(o ? 'logic_pon' : 'logic_poff');
+      el.querySelector('.lg-out').innerHTML = `${kit.esc(kit.ui('logic_chip'))}: <b class="${o ? 'on' : ''}">${kit.esc(kit.ui(o ? 'logic_on' : 'logic_off'))}</b>`;
+      tested.set(idx(), o);
+      el.querySelectorAll('.lg-log tr[data-r]').forEach((tr) => {
+        const r = +tr.dataset.r;
+        tr.classList.toggle('cur', r === idx());
+        if (tested.has(r)) tr.querySelector('.cc').textContent = tested.get(r);
+      });
+      el.querySelector('.lg-n').textContent = kit.ui('logic_count', { n: tested.size });
+    }
+    function flip(k) {
+      if (over) return;
+      v[k] = v[k] ? 0 : 1;
+      el.querySelector('.whint').textContent = '';
+      paint();
+    }
+    function reveal() {
+      over = true;
+      el.classList.add('lg-done');
+      el.querySelectorAll('.lg-in, .lg-bug').forEach((x) => { x.disabled = true; });
+      el.querySelectorAll('.lg-log tr[data-r]').forEach((tr) => {
+        const r = +tr.dataset.r, a = r >> 2 & 1, b = r >> 1 & 1, c = r & 1;
+        tr.querySelector('.cc').textContent = chip(a, b, c);
+        tr.classList.toggle('bug', chip(a, b, c) !== spec(a, b, c));
+      });
+      el.querySelector('.lg-log').open = true;
+      el.querySelector('.lg-fix').hidden = false;
+    }
+    function report() {
+      if (over) return;
+      const a = v[0], b = v[1], c = v[2];
+      if (chip(a, b, c) !== spec(a, b, c)) {
+        reveal();
+        done({ score: miss === 0 ? 1 : 0.6, msg: [{ k: 'logic_found' }, { k: 'logic_tests', v: { n: tested.size } }] });
+        return;
+      }
+      miss++;
+      const h = el.querySelector('.whint');
+      if (miss >= 2) {
+        h.textContent = kit.ui('logic_nobug', { out: kit.ui(chip(a, b, c) ? 'logic_on' : 'logic_off'), left: 0 });
+        reveal();
+        done({ score: 0, msg: [{ k: 'logic_missed' }, { k: 'logic_tests', v: { n: tested.size } }] });
+        return;
+      }
+      h.textContent = kit.ui('logic_nobug', { out: kit.ui(chip(a, b, c) ? 'logic_on' : 'logic_off'), left: 2 - miss });
+      const bt = el.querySelector('.lg-bug');
+      bt.classList.remove('nope'); void bt.offsetWidth; bt.classList.add('nope');
+    }
+    el.addEventListener('click', (e) => {
+      const s = e.target.closest('.lg-in, .lsw');
+      if (s) return flip(+s.dataset.k);
+      if (e.target.closest('.lg-bug')) report();
+    });
+    el.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.lsw')) { e.preventDefault(); flip(+e.target.closest('.lsw').dataset.k); }
+    });
+    paint();
+    return { destroy() {} };
   };
 })();
 

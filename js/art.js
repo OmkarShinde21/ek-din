@@ -139,7 +139,11 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
     music: '<path d="M9 18V5.5l10.5-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
     leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l8-8"/>',
-    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
+    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    umbrella: '<path d="M3.5 12.5a8.5 8.5 0 0 1 17 0c-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0-1.4-1.2-2.9-1.2-4.25 0z"/><path d="M12 12v6a2 2 0 0 1-4 0M12 4v-1"/>',
+    radar: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/><circle cx="8.6" cy="14.6" r="1.3"' + F + '/>',
+    plane: '<path d="M12 3c.8 0 1.4.9 1.4 2v4l7.1 4.2v1.9l-7.1-2.1v4.1l2.1 1.5V20.5L12 19.6l-3.5.9v-1.9l2.1-1.5V13l-7.1 2.1v-1.9L10.6 9V5c0-1.1.6-2 1.4-2z"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/>'
   };
   A.icon = function (name, size) {
     size = size || 20;
@@ -235,6 +239,18 @@
       x += w + 2 + r() * 4;
     }
     return s;
+  }
+
+  // A small airliner seen from the side, nose to the left
+  function plane(x, y, c, accent, sc, lights) {
+    var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ') rotate(-6)">';
+    if (lights) s += '<path d="M-31 0L-120 26L-120 -8Z" fill="#fff6c8" opacity=".16"/>';
+    s += P('M18 -5L29 -19H35L31 -4Z', accent) +
+      P('M-31 0C-31 -4 -26 -6 -19 -6H24C30 -6 34 -3 36 0C34 3 30 4 24 4H-19C-26 4 -31 3 -31 0Z', c('#eef1f5')) +
+      P('M-6 1L9 13H16L9 1Z', c('#b9c3cf')) + P('M24 -1L33 -2L33 1L24 1Z', c('#b9c3cf'));
+    for (var i = 0; i < 8; i++) s += '<circle cx="' + (-20 + i * 5) + '" cy="-2.2" r="1" fill="' + c('#5b6b80') + '"/>';
+    if (lights) s += '<circle cx="-30" cy="0.5" r="2.2" fill="#fff6c8"/><circle cx="2" cy="12" r="1.6" fill="#ff5a4f"/>';
+    return s + '</g>';
   }
 
   /* ---------- career scenes (viewBox 0 0 400 200) ---------- */
@@ -335,6 +351,75 @@
         '<rect x="332" y="123" width="7" height="9" fill="' + c('#6b4a30') + '"/>';
       s += drone(250, 62, c, acc, 1, true);
       return s;
+    },
+
+    chart: function (c, h, acc) {
+      var r = rng(13), s = '';
+      s += P('M0 112C40 92 70 96 104 84C140 72 170 96 214 90C260 84 300 66 346 78C370 84 388 90 400 88V200H0Z', c('#7fa47a'));
+      s += P('M0 130C70 120 150 126 220 122C290 118 350 126 400 122V200H0Z', c('#a7b86a'));
+      for (var i = 0; i < 7; i++) s += P('M' + (i * 64 - 40) + ' 200L' + (i * 64 + 14) + ' 126H' + (i * 64 + 44) + 'L' + (i * 64 + 22) + ' 200Z', c(i % 2 ? '#c9b37a' : '#93ad57'), ' opacity=".75"');
+      s += '<g fill="' + c('#7c8696') + '"><ellipse cx="300" cy="40" rx="46" ry="18"/><ellipse cx="268" cy="47" rx="30" ry="14"/><ellipse cx="336" cy="48" rx="32" ry="13"/><ellipse cx="306" cy="28" rx="26" ry="16"/></g>';
+      for (var k = 0; k < 18; k++) {
+        var x = 248 + r() * 116, y = 62 + r() * 44;
+        s += '<path d="M' + f1(x) + ' ' + f1(y) + 'l-4 12" stroke="' + c('#9cc3e4') + '" stroke-width="1.6" stroke-linecap="round"/>';
+      }
+      s += '<rect y="160" width="400" height="40" fill="' + c('#6d4c35') + '"/><rect y="160" width="400" height="3" fill="' + c('#8d6748') + '"/>';
+      s += '<g transform="translate(-22 0)">' + P('M118 96H254V156H118Z', c('#20232a')) + '<rect x="123" y="101" width="126" height="50" fill="' + c('#f4f6f8') + '"/>';
+      [34, 26, 14, 30, 38, 11, 28, 32, 16, 36].forEach(function (b, j) {
+        s += '<rect x="' + f1(129 + j * 11.8) + '" y="' + (147 - b) + '" width="8" height="' + b + '" fill="' + (b < 20 ? acc : c('#4f9fe0')) + '"/>';
+      });
+      s += '<path d="M126 127H246" stroke="' + c('#c0392b') + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
+      s += '<rect x="178" y="156" width="16" height="5" fill="' + c('#2b2f37') + '"/>' + P('M158 161H214L218 165H154Z', c('#b9bdc7')) + '</g>';
+      s += '<g transform="translate(-34 0)"><path d="M320 160V112" stroke="' + c('#3a3f4b') + '" stroke-width="3"/><path d="M320 160q0 7 -7 7" stroke="' + c('#3a3f4b') + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      s += P('M282 114a38 30 0 0 1 76 0c-6-5-13-5-19 0c-6-5-13-5-19 0c-6-5-13-5-19 0c-6-5-13-5-19 0z', acc) +
+        '<path d="M301 112.5Q306 92 320 84M339 112.5Q334 92 320 84" stroke="#000000" stroke-opacity=".18" stroke-width="1.5" fill="none"/>' +
+        '<path d="M320 84v-5" stroke="' + c('#3a3f4b') + '" stroke-width="3" stroke-linecap="round"/></g>';
+      s += '<g transform="translate(18 6) rotate(-8 60 170)"><rect x="34" y="150" width="54" height="28" rx="2" fill="' + c('#f7f3ea') + '"/><path d="M40 158h40M40 165h40M40 172h26" stroke="' + c('#c9c2b2') + '" stroke-width="1.6"/></g>';
+      return s;
+    },
+
+    tower: function (c, h, acc, night) {
+      var s = '', lit = night ? '#ffd46e' : c('#9fd0e8');
+      s += P('M0 132C80 126 160 130 240 128C300 126 360 131 400 129V200H0Z', c('#93a37f'));
+      s += '<rect y="146" width="400" height="54" fill="' + c('#7d8c6c') + '"/>';
+      s += '<rect x="282" y="126" width="118" height="22" fill="' + c('#c9ccd4') + '"/><rect x="282" y="124" width="118" height="4" fill="' + c('#9aa0ab') + '"/>';
+      for (var w = 0; w < 9; w++) s += '<rect x="' + (288 + w * 12.5) + '" y="132" width="8" height="9" fill="' + lit + '" opacity="' + (night ? 1 : 0.8) + '"/>';
+      s += P('M170 146H230L334 200H66Z', c('#43474f'));
+      [[150, 153], [157, 162], [167, 174], [180, 189], [194, 200]].forEach(function (d) {
+        s += '<path d="M200 ' + d[0] + 'V' + d[1] + '" stroke="' + c('#f4f1e6') + '" stroke-width="' + f1(1 + (d[0] - 146) / 18) + '"/>';
+      });
+      for (var i = 0; i < 7; i++) {
+        var t = i / 6, y = 147 + 52 * t, rr = 0.9 + t * 1.8, ly = night ? '#ffe9a8' : c('#f4f1e6');
+        s += '<circle cx="' + f1(170 - 104 * t) + '" cy="' + f1(y) + '" r="' + f1(rr) + '" fill="' + ly + '"/><circle cx="' + f1(230 + 104 * t) + '" cy="' + f1(y) + '" r="' + f1(rr) + '" fill="' + ly + '"/>';
+      }
+      s += '<g transform="translate(54 0)">' + P('M64 150V74H80V150Z', c('#d9d4c7')) + P('M60 150H84V146H60Z', c('#b3ad9e'));
+      s += P('M48 74L55 55H89L96 74Z', c('#5d6675')) + '<rect x="57" y="59" width="30" height="11" fill="' + lit + '"/>' +
+        '<path d="M64.5 59v11M72 59v11M79.5 59v11" stroke="' + c('#5d6675') + '" stroke-width="1.5"/>' +
+        P('M50 55H94L87 48H57Z', c('#3d4350')) + '<path d="M72 48V34" stroke="' + c('#3d4350') + '" stroke-width="2"/><circle cx="72" cy="33" r="2.4" fill="#ff4d4d"/></g>';
+      s += '<path d="M352 124V100" stroke="' + c('#8a909b') + '" stroke-width="3"/><g transform="rotate(-18 352 96)">' + P('M334 96Q352 84 370 96Q352 108 334 96Z', c('#e6e8ec')) + '</g>';
+      s += plane(262, 68, c, acc, 1, night || h > 17.6 || h < 6.4);
+      return s;
+    },
+
+    chip: function (c, h, acc, night) {
+      var r = rng(23), s = '';
+      s += skyline(-6, 406, 156, c, r, night, 40, 104);
+      s += '<circle cx="38" cy="126" r="26" fill="' + c('#4f8a4a') + '"/><circle cx="64" cy="136" r="20" fill="' + c('#5e9a52') + '"/><rect x="44" y="140" width="5" height="18" fill="' + c('#5a4632') + '"/>';
+      s += '<rect y="156" width="400" height="44" fill="' + c('#3c4250') + '"/><rect y="156" width="400" height="3" fill="' + c('#566074') + '"/>';
+      s += P('M94 98H206V152H94Z', c('#1b1f27')) + '<rect x="98" y="102" width="104" height="46" fill="' + c('#0e1218') + '"/>';
+      ['M102 113h10v-6h14v6h8v-6h18v6h10v-6h14v6h22', 'M102 127h22v-6h22v6h22v-6h22v6h10', 'M102 141h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h6v-6h6v6h14'].forEach(function (d, i) {
+        s += '<path d="' + d + '" stroke="' + (i === 1 ? acc : c(i ? '#7cc4ff' : '#5fe3a1')) + '" stroke-width="1.6" fill="none"/>';
+      });
+      s += '<rect x="144" y="152" width="12" height="5" fill="' + c('#2b2f37') + '"/>';
+      s += P('M214 98H318V152H214Z', c('#1b1f27')) + '<rect x="218" y="102" width="96" height="46" fill="' + c('#101521') + '"/>';
+      var cols = ['#e86a6a', '#6ab0e8', '#e8c46a', '#8ae86a', '#c46ae8'];
+      for (var k = 0; k < 16; k++) s += '<rect x="' + f1(222 + r() * 76) + '" y="' + f1(106 + r() * 30) + '" width="' + f1(6 + r() * 12) + '" height="' + f1(4 + r() * 7) + '" fill="' + c(cols[k % 5]) + '" opacity=".75"/>';
+      s += '<rect x="260" y="152" width="12" height="5" fill="' + c('#2b2f37') + '"/>';
+      s += '<g transform="translate(206 178) scale(.7)">';
+      for (var p = -2; p <= 2; p++) s += '<path d="M' + (p * 8) + ' -24v-7M' + (p * 8) + ' 24v7M-24 ' + (p * 8) + 'h-7M24 ' + (p * 8) + 'h7" stroke="' + c('#d9b45a') + '" stroke-width="3"/>';
+      s += '<rect x="-24" y="-24" width="48" height="48" rx="4" fill="' + c('#1e232b') + '"/><rect x="-14" y="-14" width="28" height="28" rx="2" fill="' + acc + '"/>' +
+        '<path d="M-9 -7h7v7h11M-9 6h6v-4M4 -9v5h5" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".75"/></g>';
+      return s;
     }
   };
 
@@ -374,7 +459,7 @@
     return '<svg class="scn" viewBox="0 0 400 200" preserveAspectRatio="' + (o.fit || 'xMidYMax slice') + '" role="img" aria-label="' + (o.label || '') + '">' + pre + body + '</svg>';
   };
 
-  /* Home-page horizon: one dawn, five careers */
+  /* Home-page horizon: one dawn, many careers */
   A.panorama = function () {
     var h = 6.9, c = lighter(h), r = rng(21), s = '';
     var W = 1200, H = 320;
@@ -404,8 +489,9 @@
       s += '<path d="M' + f1(1040 + (xb - 1040) * 0.12) + ' 244L' + f1(xb) + ' 320" stroke="' + c('#4f7a31') + '" stroke-width="2"/>';
     }
     s += drone(1030, 150, c, '#ff7a1a', 1.5, true);
+    s += '<path d="M660 112C700 104 760 100 806 96" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45" fill="none"/>' + plane(830, 94, c, '#2f55c8', 0.8, false);
     s += P('M0 300C300 292 900 292 1200 300V320H0Z', c('#3f6e2f'));
-    return '<svg class="pano-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dawn horizon: a leopard in sugarcane fields, an island with palm trees, a city skyline, and a drone over farm fields">' + s + '</svg>';
+    return '<svg class="pano-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dawn horizon: a leopard in sugarcane fields, an island with palm trees, a city skyline, a drone over farm fields and a plane overhead">' + s + '</svg>';
   };
 
   /* Ending seal: a round stamp with the career's icon */
