@@ -2,6 +2,15 @@
 
 **Career guidance you live through, instead of reading about.**
 
+**[Try it live →](https://omkarshinde21.github.io/ek-din/)** Works on any phone, no sign-up, English and हिंदी.
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="190" alt="Home screen: Live one day in a job you've never heard of">
+  <img src="docs/screenshots/pick-a-day.png" width="190" alt="Pick a day to live, filtered by the stream chosen after Class 10">
+  <img src="docs/screenshots/decision.png" width="190" alt="A decision as a drone pilot: bees in the next field and a farmer who wants everything sprayed">
+  <img src="docs/screenshots/path.png" width="190" alt="Your path from Class 10, with every step labelled Checked">
+</p>
+
 Students in small towns often choose a career from the five jobs they have heard of. Ek Din lets them live one working day as a **wildlife vet, marine biologist, sound engineer, forensic accountant or drone pilot**, or in one of three well-paid jobs most students have never heard of: **actuary, air traffic controller or chip design engineer**. They make real decisions, face real problems and see real pay. Then they get the exact path from Class 10 to that job.
 
 - **2 minutes a day:** 3 decisions and one hands-on skill task. Every choice changes what happens next.
@@ -34,7 +43,7 @@ The same process is automated in [`pipeline/`](pipeline/), which adds a new care
 
 ## Run it
 
-No build step and no server needed.
+No build step and no server needed. The repository root is the website, so GitHub Pages can serve it as is (`.nojekyll` turns off Jekyll processing).
 
 ```bash
 # open directly
