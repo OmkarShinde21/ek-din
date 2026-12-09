@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Pipeline output (review it, then install with --install)
+pipeline/out/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
